@@ -8,9 +8,11 @@ keywords: "security appsec ai agents codeql kubernetes taint analysis"
 description: "Mapping internet-exposed, user-controlled data from ingress through services down to code sinks, so appsec agents get well defined leads and we get coverage we can account for."
 ---
 
+_TL;DR: Some thoughts on optimising appsec harnesses for token spend while gaining some form of coverage guarantees. Map attacker-controlled data flows across services, run some taint analysis, and feed the resulting chains to vuln-hunting LLM workers._
+
 ## Intro
 
-Nicholas Carlini from Anthropic ([Black-hat LLMs, [un]prompted 2026](https://www.youtube.com/watch?v=1sd26pWhfmg)) half-jokingly says his harness for finding critical 0-days is a 10 line bash script that feeds every file in a repo to a frontier model with a prompt to find vulnz here plz. That approach is effective, but it is better suited to a frontier lab with infinite tokens and trying to prove a point!
+Nicholas Carlini from Anthropic ([Black-hat LLMs, [un]prompted 2026](https://www.youtube.com/watch?v=1sd26pWhfmg)) half-jokingly says his harness for finding critical 0-days is a 10-line bash script that feeds every file in a repo to a frontier model with a prompt to find vulnz here plz. That approach is effective, but it is better suited to a frontier lab with infinite tokens and trying to prove a point!
 
 On the other end of the spectrum we have full blackbox pentesting harnesses like ARTEX; you give them an objective, maybe point them at some infra, and off they go.
 
@@ -39,7 +41,7 @@ We're now in a position to map the flow of data parameters that are internet exp
 
 Most of this mapping can be done with deterministic static rules, and maybe a sprinkle of LLM magic on top.
 
-## Cross service taint analysis and lead generation
+## Cross-service taint analysis and lead generation
 
 With this map in hand, we can do some taint analysis and query code sinks across our services.
 
@@ -53,12 +55,12 @@ Additionally, we can generate those leads in the context of a particular service
 
 ## Coverage guarantees, costs & limitations
 
-With tooling like this, we no longer say "I pointed the pentest agent at our infra and codebase, let it burn $10k tokens and it came back with X vulns". Instead, we can say "the agent investigated all X chains where user controlled input flows to an outbound HTTP request and we now have high confidence we've eliminated SSRF as a vulnerability class within what we can map".
+With tooling like this, we no longer say "I pointed the pentest agent at our infra and codebase, let it burn $10k tokens and it came back with X vulns". Instead, we can say "the agent investigated all X chains where user-controlled input flows to an outbound HTTP request and we now have high confidence we've eliminated SSRF as a vulnerability class within what we can map".
 
 <figure>
   <a href="{{ site.url }}/images/posts/org-scale-appsec-harnesses/funnel.svg"><img src="{{ site.url }}/images/posts/org-scale-appsec-harnesses/funnel.svg" alt="Funnel: the whole map, internet reachable, user input to sink, leads, reviewed, findings. Mapping is mostly static rules, review is done by an agent; what drops out at each step is noted below"></a></figure>
 
-This works great for vulnerability classes with well defined sinks like injections, SSRF, IDOR (the data flow kind) etc; we only have sinks for what we know we're looking for. 
+This works great for vulnerability classes with well-defined sinks like injections, SSRF, IDOR (the data flow kind) etc; we only have sinks for what we know we're looking for. 
 
 There are some limits too: As the folks highlight in the AVDH talk, path explosion is an issue. We have to limit ourselves to depth N in the mapping. We also have to decide to what extent we want to descend into 3P code.
 
@@ -66,7 +68,7 @@ Overall, this is more token efficient than the blackbox and full-loop approaches
 
 ## Taking it further
 
-Above I said this works for vulnerability classes with well defined sinks we can query, but the map is useful beyond queryable sinks. We know every endpoint that's reachable from the internet, directly or via service hops, so those are leads to investigate too: is there auth/z here, does that make sense for how exposed it is, does this chain vibe with business logic?
+Above I said this works for vulnerability classes with well-defined sinks we can query, but the map is useful beyond queryable sinks. We know every endpoint that's reachable from the internet, directly or via service hops, so those are leads to investigate too: is there auth/z here, does that make sense for how exposed it is, does this chain vibe with business logic?
 
 What's reachable from the internet is also just one starting point. Swap it for a compromised 3P pod somewhere, or someone who got onto the internal network with some user token, and we know what they can reach, what they control and which sinks they can get to (we'd need to model things like mesh policies, identity etc, of course). We can generate leads to investigate from those vantage points.
 
