@@ -47,6 +47,7 @@ CodeQL only sees one repo at a time, but the map tells us which endpoint each ou
 
 * "Give me all chains that go from user data input down to an outbound request (SSRF)"
 * "Give me all chains that go from user data input down to a SQL query, bound or not (SQLi, IDOR...)"
+* "Give me all chains where user data input ends up as an identity or tenant a downstream service trusts (confused deputy)"
 * ...
 
 Those chains become our leads. We give the chains, along with the code around each hop, to a review agent tasked to investigate given vulnerability classes; it can pull more code with read-only tools if it needs to.
