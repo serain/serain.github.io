@@ -1,0 +1,67 @@
+// Post pages.
+
+.post-head { margin: 64px 0 40px; }
+.back, .post-meta { font: var(--fs-ui)/1.7 var(--font-mono); color: var(--muted); letter-spacing: 0.02em; }
+.back { text-decoration: none; }
+.back:hover { color: var(--accent); }
+.post-title { max-width: 14em; margin: 24px 0 12px; font-size: 3.1rem; line-height: 1.06; letter-spacing: -0.01em; }
+.post-meta .sep { margin: 0 6px; }
+.post-dek { margin: 20px 0 0; color: var(--muted); font-size: 1.1em; font-style: italic; }
+
+/* body */
+.post-body > h1:first-child { display: none; } // older posts repeat their title
+.post-body h2 { margin: 2.2em 0 0.6em; font-size: 1.95rem; }
+.post-body h2::before { content: "## "; font: 600 0.5em/1.2 var(--font-mono); color: var(--accent); vertical-align: 0.25em; }
+.post-body h3 { margin: 1.8em 0 0.5em; font-size: 1.45rem; }
+.post-body p, .post-body ul, .post-body ol { margin: 0 0 1.1em; }
+.post-body li { margin: 0.25em 0; }
+.post-body a { text-decoration-color: var(--accent); text-decoration-thickness: 1px; text-underline-offset: 3px; }
+.post-body a:hover { color: var(--accent); }
+.post-body figure { margin: 2em 0; }
+.post-body img { display: block; margin: 1.5em auto; filter: var(--img-filter); }
+.post-body figure img { margin: 0 auto; }
+.post-body hr { width: 30%; height: 2px; margin: 2.5em auto; border: 0; color: var(--faint); background: var(--dither); }
+.post-body blockquote { margin: 1.5em 0; padding: 0 0 0 1.2em; border-left: 2px solid var(--accent); color: var(--muted); font-style: italic; }
+
+/* code: the highlighting palette is Monokai, so highlighted blocks sit on a
+   dark panel in both themes, like a terminal on the page */
+.post-body code { font-family: var(--font-mono); font-size: 0.85em; }
+.post-body :not(pre) > code { padding: 0.12em 0.35em; background: var(--code-bg); border-radius: 3px; }
+.post-body pre {
+  overflow-x: auto;
+  margin: 1.6em 0;
+  padding: 14px 16px;
+  border-left: 2px solid var(--accent);
+  background: var(--code-bg);
+  font-size: 0.82em;
+  line-height: 1.55;
+}
+.post-body pre code { padding: 0; font-size: inherit; background: none; }
+.post-body .highlight { background: var(--code-panel); color: #F1EFE7; }
+.post-body .highlight pre { background: none; }
+
+/* tables; add {: .scroll} after a wide table to scroll it sideways */
+.post-body table { width: 100%; margin: 1.6em 0; border-collapse: collapse; font-size: 0.85em; line-height: 1.45; }
+.post-body th, .post-body td { padding: 7px 9px; border-bottom: 1px solid var(--rule); text-align: left; vertical-align: top; }
+.post-body th { font-family: var(--font-mono); }
+.post-body table.scroll { display: block; overflow-x: auto; }
+.post-body table.scroll th, .post-body table.scroll td { white-space: nowrap; }
+
+/* previous / next */
+.post-nav {
+  position: relative;
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 24px;
+  margin-top: 64px;
+  padding-top: 24px;
+}
+.post-nav::before { content: ""; position: absolute; top: 0; left: 0; right: 0; height: 2px; color: var(--faint); background: var(--dither); opacity: 0.7; }
+.post-nav a { font: 600 1.25rem/1.35 var(--font-head); text-decoration: none; }
+.post-nav a:hover { color: var(--accent); }
+.post-nav .next { text-align: right; }
+.post-nav span { display: block; margin-bottom: 4px; font: var(--fs-ui)/1.35 var(--font-mono); color: var(--muted); letter-spacing: 0.06em; text-transform: uppercase; }
+
+@media (max-width: 760px) {
+  .post-title { font-size: 2.3rem; }
+}

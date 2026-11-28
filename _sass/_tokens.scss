@@ -1,0 +1,49 @@
+// Design tokens. Dark ("night paper") is the default; the light theme
+// ("paper") applies when <html data-theme="light"> is set by the toggle.
+
+:root {
+  // night paper: warm near-black, cream ink, phosphor green
+  --bg: #161714;
+  --ink: #E4E1D7;
+  --muted: #A3A097;
+  --faint: #6A6962;
+  --accent: #6CC487;
+  --rule: rgba(228, 225, 215, 0.14);
+  --code-bg: rgba(228, 225, 215, 0.06);
+  --code-panel: #0E0F0D;
+  --tint: rgba(108, 196, 135, 0.12);
+  --kbd-bg: rgba(228, 225, 215, 0.06);
+  --status-bg: #0C0D0B;
+  --status-ink: rgba(228, 225, 215, 0.72);
+  --img-filter: brightness(0.88) contrast(1.05);
+  --egg-blend: normal;
+  color-scheme: dark;
+
+  --font-body: 'Newsreader', Georgia, serif;
+  --font-head: 'Cormorant Garamond', Georgia, serif;
+  --font-mono: 'JetBrains Mono', ui-monospace, Menlo, monospace;
+  --fs: 19px;
+  --fs-ui: 12.5px;
+  --measure: 700px;
+  // 2px checkerboard, used for dithered rules
+  --dither: conic-gradient(currentColor 25%, transparent 0 50%, currentColor 0 75%, transparent 0) 0 0 / 2px 2px;
+}
+
+:root[data-theme="light"] {
+  --bg: #F5F3EE;
+  --ink: #26282A;
+  --muted: #6B6C6A;
+  --faint: #A3A39C;
+  --accent: #2E7D46;
+  --rule: rgba(38, 40, 42, 0.14);
+  --code-bg: rgba(38, 40, 42, 0.05);
+  --code-panel: #1E201C;
+  --tint: rgba(46, 125, 70, 0.085);
+  --kbd-bg: rgba(255, 255, 255, 0.55);
+  --status-bg: #26282A;
+  --status-ink: rgba(245, 243, 238, 0.82);
+  --img-filter: none;
+  // the egg draws on white paper; multiply makes that paper vanish
+  --egg-blend: multiply;
+  color-scheme: light;
+}

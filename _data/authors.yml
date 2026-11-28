@@ -1,0 +1,5 @@
+# Post authors, looked up by each post's `author:` (used by jekyll-seo-tag
+# for the article's author name and twitter:creator).
+alxk:
+  name: Alex Kaskasoli
+  twitter: alxk7i

@@ -1,9 +1,9 @@
 ---
 ---
-@import "folio";
-@import "folio-index";
-@import "topics";
-@import "folio-egg";
-@import "theme";
-@import "paper-index"; // index frames on, same background as the page
-// @import "frameless"; // uncomment to remove the frames around and in the index
+@import "tokens";
+@import "base";
+@import "layout";
+@import "index";
+@import "post";
+@import "egg";
+@import "highlight";

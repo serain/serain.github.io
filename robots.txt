@@ -1,5 +1,4 @@
-User-agent: Mediapartners-Google
-Disallow:
-
 User-agent: *
 Allow: /
+
+Sitemap: https://alex.kaskaso.li/sitemap.xml

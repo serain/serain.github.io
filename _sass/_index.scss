@@ -1,0 +1,185 @@
+// The home page index ("finder"), in the manner of ranger / Miller columns:
+//   [head: path + key hints                  ]
+//   [sections | items in section | preview   ]
+//   [status line                             ]
+// Below 1000px the preview folds into the rows; below 680px the sections
+// become sticky tabs. Without JS every section renders as a plain list.
+
+.finder {
+  --row: 2.45rem;
+  display: grid;
+  grid-template-columns: 12.5rem minmax(0, 1fr) 20rem;
+  grid-template-areas:
+    "head   head   head"
+    "dirs   lists  preview"
+    "status status status";
+  margin: 0 0 24px;
+  border: 1px solid var(--rule);
+  scroll-margin-top: 24px;
+}
+
+.finder-head {
+  grid-area: head;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 16px;
+  padding: 9px 14px;
+  border-bottom: 1px solid var(--rule);
+  font: 12px/1.7 var(--font-mono);
+  color: var(--muted);
+}
+.fh-dir { color: var(--accent); font-weight: 600; }
+.fh-hint { white-space: nowrap; word-spacing: 0.25em; }
+.fh-hint kbd { margin-left: 0; }
+
+/* sections */
+.dirs {
+  grid-area: dirs;
+  display: flex;
+  flex-direction: column;
+  padding: 10px 0;
+  font: 13px/1.7 var(--font-mono);
+}
+.dir {
+  position: relative;
+  display: flex;
+  justify-content: space-between;
+  align-items: baseline;
+  height: var(--row);
+  padding: 0 14px 0 26px;
+  line-height: var(--row);
+  color: var(--muted);
+  text-decoration: none;
+  outline: none;
+}
+.d-n { font-size: 11.5px; color: var(--faint); }
+.dir:hover { color: var(--ink); }
+.dir:focus-visible { box-shadow: inset 0 0 0 1px var(--accent); }
+.dir[aria-selected="true"] { color: var(--ink); font-weight: 600; background: var(--tint); }
+.dir[aria-selected="true"]::before { content: "▸"; position: absolute; left: 10px; color: var(--accent); }
+.dir[aria-selected="true"] .d-n { color: var(--accent); }
+
+/* items */
+.lists {
+  grid-area: lists;
+  min-height: calc(12 * var(--row) + 20px);
+  padding: 10px 0;
+  border-left: 1px solid var(--rule);
+  border-right: 1px solid var(--rule);
+}
+.list ol { margin: 0; padding: 0; list-style: none; }
+.list-title { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; }
+.item { position: relative; }
+.it {
+  display: flex;
+  align-items: baseline;
+  gap: 16px;
+  height: var(--row);
+  padding: 0 16px 0 28px;
+  line-height: var(--row);
+  text-decoration: none;
+  outline: none;
+}
+.it:focus-visible { box-shadow: inset 0 0 0 1px var(--accent); }
+.it-title { flex: 1; min-width: 0; overflow: hidden; white-space: nowrap; text-overflow: ellipsis; font-size: 16.5px; }
+.it-title.repo { font: 600 13.5px var(--font-mono); line-height: inherit; }
+.owner { color: var(--faint); font-weight: 400; }
+.it-meta { font: 11.5px var(--font-mono); line-height: inherit; color: var(--faint); }
+.item.sel .it { background: var(--tint); }
+.item.sel .it::before { content: "▸"; position: absolute; left: 12px; font: 12px var(--font-mono); line-height: inherit; color: var(--accent); }
+.item.sel .it-title { color: var(--accent); }
+.item.sel .it-meta { color: var(--muted); }
+.list .pv { display: none; }
+
+// topics sit in a fixed-width slot, always in the same order, so posts on
+// the same topic line up down the list
+.it-tags { flex: none; display: flex; gap: 7px; width: 5.4rem; font: 11px var(--font-mono); color: var(--faint); }
+.t.hit { color: var(--accent); font-weight: 600; }
+// a topic filter dims the rest in place, so the list keeps its shape
+.it-title, .it-tags, .it-meta { transition: opacity 140ms; }
+.item.dim .it-title, .item.dim .it-tags, .item.dim .it-meta { opacity: 0.28; }
+
+/* preview */
+.preview { grid-area: preview; min-width: 0; padding: 22px 24px 24px; }
+.preview > * { animation: pv-in 140ms ease-out; }
+@keyframes pv-in { from { opacity: 0; transform: translateY(2px); } }
+.pv-kicker { font: 11.5px/1.7 var(--font-mono); letter-spacing: 0.06em; text-transform: uppercase; color: var(--muted); }
+// topics in the date line are buttons that read as text
+.pv-kicker button.t { padding: 0; border: 0; background: none; font: inherit; letter-spacing: inherit; text-transform: inherit; color: inherit; cursor: pointer; }
+.pv-kicker button.t:hover, .pv-kicker button.t:focus-visible { color: var(--accent); text-decoration: underline; text-underline-offset: 3px; outline: none; }
+.pv-kicker button.t.hit { color: var(--accent); }
+.pv-title { margin: 10px 0 12px; font-size: 1.95rem; line-height: 1.08; letter-spacing: -0.005em; overflow-wrap: break-word; }
+.pv-title.repo { font: 600 1.15rem/1.35 var(--font-mono); }
+.pv-desc { margin: 0 0 18px; font-size: 16px; line-height: 1.55; font-style: italic; color: var(--muted); }
+.pv-open { font: 12px/1.7 var(--font-mono); color: var(--accent); text-decoration: none; }
+.pv-open:hover { text-decoration: underline; text-underline-offset: 3px; }
+.pv-open kbd { margin-left: 4px; color: var(--accent); }
+
+/* status line */
+.status {
+  grid-area: status;
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  height: 24px;
+  padding-right: 10px;
+  font: 11px/1.7 var(--font-mono);
+  color: var(--status-ink);
+  background: var(--status-bg);
+}
+.st-mode { align-self: stretch; display: flex; align-items: center; padding: 0 9px; font-weight: 600; letter-spacing: 0.06em; color: var(--bg); background: var(--accent); }
+.st-path { flex: 1; min-width: 0; overflow: hidden; white-space: nowrap; text-overflow: ellipsis; }
+
+/* without JS */
+html:not(.js) .finder { display: block; border: 0; }
+html:not(.js) .finder-head, html:not(.js) .dirs, html:not(.js) .preview, html:not(.js) .status { display: none; }
+html:not(.js) .lists { min-height: 0; padding: 0; border: 0; }
+html:not(.js) .list { margin-bottom: 40px; }
+html:not(.js) .list-title { position: static; width: auto; height: auto; clip: auto; font: 12.5px/1.2 var(--font-mono); letter-spacing: 0.08em; text-transform: uppercase; }
+html:not(.js) .it { padding-left: 0; }
+
+/* narrower: the preview folds into the rows */
+@media (max-width: 1000px) {
+  .finder { grid-template-columns: 11rem minmax(0, 1fr); grid-template-areas: "head head" "dirs lists" "status status"; }
+  .preview, .fh-hint, .list .it-meta, .list .pv-title, .list .pv-open { display: none; }
+  .lists { border-right: 0; }
+  .item + .item { border-top: 1px solid var(--rule); }
+  .it { height: auto; padding-top: 12px; padding-bottom: 8px; line-height: 1.35; }
+  .it-title { white-space: normal; line-height: 1.35; }
+  .it-tags { width: auto; }
+  .list .pv { display: block; margin-top: -6px; padding: 0 16px 12px 28px; }
+  .list .pv-kicker { font-size: 10.5px; }
+  .list .pv-desc { margin: 4px 0 0; font-size: 14.5px; }
+  .item.sel .it, .item.sel .pv { background: var(--tint); }
+}
+
+/* phones: sections become sticky tabs; no room to dim in place, so a topic
+   filter hides the rest */
+@media (max-width: 680px) {
+  .finder { display: block; margin: 0 -20px; border-left: 0; border-right: 0; }
+  .finder-head, .status, .it-tags, .item.dim { display: none; }
+  .dirs {
+    position: sticky;
+    top: 0;
+    z-index: 2;
+    flex-direction: row;
+    overflow-x: auto;
+    padding: 0 12px;
+    border-bottom: 1px solid var(--rule);
+    background: var(--bg);
+    scrollbar-width: none;
+  }
+  .dir { flex: none; gap: 5px; height: 2.8rem; padding: 0 8px; line-height: 2.8rem; font-size: 12.5px; }
+  .dir[aria-selected="true"] { background: none; box-shadow: inset 0 -2px 0 var(--accent); }
+  .dir[aria-selected="true"]::before { display: none; }
+  .lists { min-height: 0; padding: 0; border: 0; }
+  .it, .list .pv { padding-left: 20px; padding-right: 20px; }
+  .item.sel .it, .item.sel .pv { background: none; }
+  .item.sel .it::before { display: none; }
+  .item.sel .it-title { color: var(--ink); }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .preview > * { animation: none; }
+}

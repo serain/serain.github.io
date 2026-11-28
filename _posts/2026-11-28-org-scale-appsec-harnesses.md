@@ -3,7 +3,6 @@ layout: post
 title: "Org-scale appsec harnesses with better coverage guarantees"
 date: 2026-11-28T09:00:00+00:00
 author: alxk
-sitemap: false
 keywords: "security appsec ai agents codeql kubernetes taint analysis"
 description: "Mapping internet-exposed, user-controlled data from ingress through services down to code sinks, so appsec agents get well defined leads and we get coverage we can account for."
 ---

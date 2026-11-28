@@ -4,7 +4,7 @@
 // to jump (hold for higher), stomp bugs, collect bits, Esc to quit.
 //
 // All art is authored below as character grids and rendered through a
-// palette: two inks on the page's paper with ordered dithering, so the
+// palette (one per site theme): two inks with ordered dithering, so the
 // scene sits in the page. The runner is the site avatar, pixel for pixel.
 (function () {
   'use strict';
@@ -18,36 +18,34 @@
 
   var T = 16, VH = 80, GROUND_Y = 64;
   var BLOCK_COL = 4, BLOCK_ROW = 2;
-  var SCALE = 4;
+  var SCALE = 2.7;
 
   /* ------------------------------------------------------------------ */
   /* palettes                                                            */
   /* ------------------------------------------------------------------ */
-  // pattern fills: p2 = 50% checker, p4 = 25% grid, p8 = ~12% sparse
+  // pattern fills: p2 = 50% checker, p4 = 25% grid
   function pat(p, a, b) { return { p: p, a: a, b: b }; }
   var INK = '#26282A', PAPER = '#FBFAF6', GREEN = '#2E7D46';
   var AVATAR_GREEN = '#00A532';
   var LIGHT = {
-    bg: null, k: INK, w: PAPER, o: null, s: pat(2, INK, PAPER), q: pat(4, INK, null),
-    g: GREEN, d: pat(2, GREEN, PAPER), m: GREEN, n: pat(2, INK, GREEN),
-    h: INK, H: GREEN, hud: INK, coin: pat(2, GREEN, PAPER),
+    k: INK, w: PAPER, o: null, s: pat(2, INK, PAPER), q: pat(4, INK, null),
+    d: pat(2, GREEN, PAPER), h: INK, H: GREEN, hud: INK, coin: pat(2, GREEN, PAPER),
     a: AVATAR_GREEN, K: INK, v: PAPER
   };
   // night paper: cream ink on the dark page colour, phosphor green; the
   // canvas is drawn without blending here, so 'w' is exactly the page colour
   var NIGHT = '#161714', CREAM = '#DCD8CD', LEAF = '#6CC487';
   var DARK = {
-    bg: null, k: CREAM, w: NIGHT, o: null, s: pat(2, CREAM, NIGHT), q: pat(4, CREAM, null),
-    g: LEAF, d: pat(2, LEAF, NIGHT), m: LEAF, n: pat(2, CREAM, LEAF),
-    h: NIGHT, H: '#F2EFE6', hud: '#E4E1D7', coin: pat(2, LEAF, NIGHT),
+    k: CREAM, w: NIGHT, o: null, s: pat(2, CREAM, NIGHT), q: pat(4, CREAM, null),
+    d: pat(2, LEAF, NIGHT), h: NIGHT, H: '#F2EFE6', hud: '#E4E1D7', coin: pat(2, LEAF, NIGHT),
     a: AVATAR_GREEN, K: '#0A0B09', v: '#F4F2EA'
   };
 
   /* ------------------------------------------------------------------ */
   /* art                                                                 */
   /* ------------------------------------------------------------------ */
-  // k outline, w light fill, s shade, q faint shade, g/d accent solid/dither,
-  // m/n cap solid/shade, a/K/v avatar green/black/white, o soil, h keyhole,
+  // k outline, w light fill, s shade, q faint shade, d accent dither,
+  // a/K/v avatar green/black/white, o soil, h keyhole (H when glowing),
   // c coin face, . transparent
   var ART = {
     brick: [
@@ -252,9 +250,7 @@
   var pal, SPR = {};
   function resolve(v, x, y) {
     if (v == null || typeof v === 'string') return v;
-    var on = v.p === 2 ? (x + y) % 2 === 0
-      : v.p === 4 ? (x % 2 === 0 && y % 2 === 0)
-      : ((x % 4 === 0 && y % 4 === 0) || (x % 4 === 2 && y % 4 === 2));
+    var on = v.p === 2 ? (x + y) % 2 === 0 : (x % 2 === 0 && y % 2 === 0);
     return on ? v.a : v.b;
   }
   function build(rows, over, flipY) {
@@ -301,8 +297,8 @@
     cols = {}; bugs = []; coins = []; bumps = {}; popups = [];
     for (var c = -60; c < 16; c++) setTile(c, 4, 1);
     setTile(3, BLOCK_ROW, 2); setTile(BLOCK_COL, BLOCK_ROW, 3); setTile(5, BLOCK_ROW, 2);
-    clouds = [{ x: 22, y: 6 }, { x: -70, y: 12 }, { x: -190, y: 3 }];
-    hills = [{ x: 132 }, { x: -90 }];
+    clouds = [{ x: -190, y: 3 }, { x: -70, y: 12 }, { x: 22, y: 6 }];
+    hills = [{ x: -90 }, { x: 132 }];
     bushes = [{ x: 16 }, { x: -150 }];
     genCol = 16;
   }
@@ -566,26 +562,22 @@
     }
   }
   function pad(n) { return ('000000' + n).slice(-6); }
-  function plate() {}
 
   function draw() {
     var cx = Math.round(camX);
-    if (pal.bg) { ctx.fillStyle = pal.bg; ctx.fillRect(0, 0, viewW, VH); }
-    else ctx.clearRect(0, 0, viewW, VH);
+    ctx.clearRect(0, 0, viewW, VH);
 
     clouds.forEach(function (c) {
       var sx = Math.round(c.x - cx * 0.25);
       if (sx > -40 && sx < viewW) ctx.drawImage(SPR.cloud, sx, c.y);
     });
+    // during a run, add backdrop ahead of the view and drop what's scrolled off
     if (state === 'play') {
-      var lastC = clouds[clouds.length - 1];
-      if (lastC.x - cx * 0.25 < viewW) clouds.push({ x: cx * 0.25 + viewW + rnd(20, 140), y: rnd(2, 16) });
-      var lastH = hills[hills.length - 1];
-      if (lastH.x - cx * 0.5 < viewW) hills.push({ x: cx * 0.5 + viewW + rnd(60, 260) });
+      if (clouds[clouds.length - 1].x - cx * 0.25 < viewW) clouds.push({ x: cx * 0.25 + viewW + rnd(20, 140), y: rnd(2, 16) });
+      if (hills[hills.length - 1].x - cx * 0.5 < viewW) hills.push({ x: cx * 0.5 + viewW + rnd(60, 260) });
+      if (clouds[0].x - cx * 0.25 < -80) clouds.shift();
+      if (hills[0].x - cx * 0.5 < -80) hills.shift();
     }
-    // keep the arrays sorted by position: push order is already increasing
-    if (clouds[0].x > clouds[clouds.length - 1].x) clouds.sort(function (a, b) { return a.x - b.x; });
-    if (hills[0].x > hills[hills.length - 1].x) hills.sort(function (a, b) { return a.x - b.x; });
 
     hills.forEach(function (h) {
       var sx = Math.round(h.x - cx * 0.5);
@@ -643,16 +635,16 @@
     popups.forEach(function (p) { text(p.txt, Math.round(p.x - cx), Math.round(p.y), pal.hud); });
 
     if (state === 'play' || state === 'dead') {
-      plate(2, 2, 54, 9); text('SCORE ' + pad(score), 4, 4, pal.hud);
+      text('SCORE ' + pad(score), 4, 4, pal.hud);
       var hs = 'HI ' + pad(Math.max(hi, score));
       // right-aligned, leaving the top-right corner to the HTML close button
       text(hs, viewW - Math.ceil(52 / SCALE) - 6, 4, pal.hud, 'right');
       if (state === 'play' && hintT < 240 && (hintT >> 4) % 2 === 0) {
-        plate(Math.round(viewW / 2) - 52, 14, 104, 9); text('CLICK OR SPACE TO JUMP', 0, 16, pal.hud, 'center');
+        text('CLICK OR SPACE TO JUMP', 0, 16, pal.hud, 'center');
       }
       if (state === 'dead' && deadT > 24) {
-        plate(Math.round(viewW / 2) - 30, 24, 60, 9); text('GAME OVER', 0, 26, pal.hud, 'center');
-        if ((deadT >> 4) % 2 === 0) { plate(Math.round(viewW / 2) - 56, 36, 112, 9); text('CLICK TO RETRY - ESC TO QUIT', 0, 38, pal.hud, 'center'); }
+        text('GAME OVER', 0, 26, pal.hud, 'center');
+        if ((deadT >> 4) % 2 === 0) { text('CLICK TO RETRY - ESC TO QUIT', 0, 38, pal.hud, 'center'); }
       }
     }
   }
@@ -669,7 +661,8 @@
     last = now;
     var stepped = false;
     while (acc >= STEP) { update(); acc -= STEP; stepped = true; }
-    if (stepped || anim) draw();
+    // the resting scene moves in small steps: 20fps is plenty and saves power
+    if (anim || (stepped && (state !== 'idle' || frame % 3 === 0))) draw();
   }
 
   /* ------------------------------------------------------------------ */
@@ -707,25 +700,13 @@
 
   resetWorld();
   layout();
-  var mq = window.matchMedia('(prefers-color-scheme: dark)');
-  function themeIsDark() {
-    var t = document.documentElement.getAttribute('data-theme');
-    return t ? t === 'dark' : mq.matches;
+  // follow the page theme, including when the toggle flips it
+  function applyTheme() {
+    pal = document.documentElement.getAttribute('data-theme') === 'light' ? LIGHT : DARK;
+    buildAll();
+    draw();
   }
-  function applyTheme() { pal = themeIsDark() ? DARK : LIGHT; buildAll(); draw(); }
   new MutationObserver(applyTheme).observe(document.documentElement, { attributes: true, attributeFilter: ['data-theme'] });
-  if (mq.addEventListener) mq.addEventListener('change', applyTheme);
   applyTheme();
-  window.__egg = { start: start, press: press, release: release, close: close, state: function () { return state; }, score: function () { return score; },
-    // debug: the mushroom's on-screen x (used by the smoothness test)
-    screenX: function () { return m ? Math.round(m.x - camX) : null; },
-    // debug: what lies just ahead of the mushroom (used by the test bot)
-    ahead: function (px) {
-      if (!m) return null;
-      var x = m.x + 14 + px, wall = solidAt(x, m.y + 14) || solidAt(x, m.y + 3);
-      var pit = m.onGround && !solidAt(x, GROUND_Y + 2) && !solidAt(x, m.y + 17);
-      var bug = bugs.some(function (b) { return !b.dead && b.x > m.x && b.x - m.x < px + 10; });
-      return { wall: wall, pit: pit, bug: bug, ground: m.onGround };
-    } };
   requestAnimationFrame(loop);
 })();

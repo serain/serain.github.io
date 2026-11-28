@@ -3,7 +3,6 @@ layout: post
 title: "Security-focused CI/CD Pipeline"
 date: 2018-12-01T23:03:25+00:00
 author: alxk
-sitemap: false
 keywords: "devsecops pipeline docker security"
 description: "Building an effective DevSecOps pipeline to catch security issues both during development and continuously in production."
 ---

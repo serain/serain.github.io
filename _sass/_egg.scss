@@ -1,0 +1,66 @@
+// The easter egg: a pixel scene top right of the home page (js/egg.js).
+// js/egg.js picks the pixel scale per viewport: 2.7x (302x216) from 1240px,
+// 1.8x (202x144) below, with a tighter crop on phones. When played, the
+// strip unfolds leftwards to the text column's left edge, over the intro.
+
+.egg {
+  position: absolute;
+  z-index: 3;
+  top: 104px;
+  right: max(20px, calc((100vw - 1080px) / 2 + 20px));
+  line-height: 0;
+  cursor: pointer;
+  outline: none;
+  user-select: none;
+  touch-action: manipulation;
+  -webkit-tap-highlight-color: transparent;
+}
+.egg canvas { display: block; image-rendering: pixelated; image-rendering: crisp-edges; mix-blend-mode: var(--egg-blend); }
+.egg:focus-visible canvas { outline: 1px dotted var(--accent); outline-offset: 4px; }
+// at rest the scene dissolves into the page at the left and bottom
+.egg:not(.on) canvas {
+  -webkit-mask-image: linear-gradient(to right, transparent 0, #000 22%), linear-gradient(to bottom, #000 72%, transparent 100%);
+  -webkit-mask-composite: source-in;
+          mask-image: linear-gradient(to right, transparent 0, #000 22%), linear-gradient(to bottom, #000 72%, transparent 100%);
+          mask-composite: intersect;
+}
+// while playing, the strip is solid paper so the intro can't show through
+.egg.on { cursor: default; }
+.egg.on canvas { mix-blend-mode: normal; background: var(--bg); }
+
+.egg-hint {
+  position: absolute;
+  right: 0;
+  bottom: -20px;
+  font: 11px/1 var(--font-mono);
+  letter-spacing: 0.04em;
+  color: var(--muted);
+  white-space: nowrap;
+  pointer-events: none;
+  opacity: 0;
+  transition: opacity 240ms;
+}
+.egg-hint::before { content: "▲ "; color: var(--accent); }
+
+// close sits inside the strip's top-right corner, in the score's row
+.egg-close {
+  position: absolute;
+  top: 6px;
+  right: 8px;
+  padding: 2px 4px;
+  border: 0;
+  background: none;
+  font: 600 11px/1.4 var(--font-mono);
+  letter-spacing: 0.04em;
+  color: var(--muted);
+  cursor: pointer;
+  opacity: 0;
+  pointer-events: none;
+  transition: opacity 200ms;
+}
+.egg.on .egg-close { opacity: 1; pointer-events: auto; }
+.egg-close:hover, .egg-close:focus-visible { color: var(--accent); }
+
+@media (max-width: 680px) {
+  .egg { top: 84px; right: 14px; }
+}

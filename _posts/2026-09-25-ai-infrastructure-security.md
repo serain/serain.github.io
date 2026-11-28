@@ -3,7 +3,6 @@ layout: post
 title: "AI cybersecurity evaluations: infrastructure security"
 date: 2026-09-25T09:00:00+00:00
 author: alxk
-sitemap: false
 keywords: ""
 description: "How to contain actively hostile AI agents in cyber evaluations on public cloud: account-level isolation, sandboxed runtimes, egress control and detection."
 ---

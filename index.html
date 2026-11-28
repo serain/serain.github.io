@@ -1,16 +1,18 @@
 ---
 layout: default
 ---
-{% include intro.html %}
+<section class="intro">
+  <h1 class="intro-hello"><span class="hey">Hey!</span></h1>
+  <p class="intro-bio">{{ site.description }}</p>
+</section>
 
 {% assign work = site.data.work %}
 {% assign tagdata = site.data.tags %}
 <!--
-  The index: three panes in the manner of ranger / Miller columns.
+  The index, in the manner of ranger / Miller columns (js/index.js):
   [sections] [items in the section] [preview of the selected item]
-  Without JS every section renders as a plain stacked list.
+  Without JS every section renders as a plain list.
 -->
-<script>document.documentElement.classList.add('js')</script>
 <section class="finder" id="index" aria-label="Index" data-topics="{{ tagdata.order | join: ' ' }}">
   <div class="finder-head" aria-hidden="true">
     <span class="fh-path">~/alxk/<b class="fh-dir">writing</b>/</span>
@@ -18,25 +20,24 @@ layout: default
   </div>
 
   <div class="dirs" role="tablist" aria-label="Sections">
-    <a class="dir" role="tab" id="tab-writing" href="#writing" aria-controls="writing" data-key="1"><span class="d-name">writing/</span><span class="d-n">{{ site.posts | size }}</span></a>
-    <a class="dir" role="tab" id="tab-papers" href="#papers" aria-controls="papers" data-key="2"><span class="d-name">papers/</span><span class="d-n">{{ work.papers.items | size }}</span></a>
-    <a class="dir" role="tab" id="tab-talks" href="#talks" aria-controls="talks" data-key="3"><span class="d-name">talks/</span><span class="d-n">{{ work.talks.items | size }}</span></a>
-    <a class="dir" role="tab" id="tab-projects" href="#projects" aria-controls="projects" data-key="4"><span class="d-name">projects/</span><span class="d-n">{{ work.projects.items | size }}</span></a>
+    <a class="dir" role="tab" id="tab-writing" href="#writing" aria-controls="writing"><span>writing/</span><span class="d-n">{{ site.posts | size }}</span></a>
+    <a class="dir" role="tab" id="tab-papers" href="#papers" aria-controls="papers"><span>papers/</span><span class="d-n">{{ work.papers | size }}</span></a>
+    <a class="dir" role="tab" id="tab-talks" href="#talks" aria-controls="talks"><span>talks/</span><span class="d-n">{{ work.talks | size }}</span></a>
+    <a class="dir" role="tab" id="tab-projects" href="#projects" aria-controls="projects"><span>projects/</span><span class="d-n">{{ work.projects | size }}</span></a>
   </div>
 
   <div class="lists">
     <div class="list" id="writing" role="tabpanel" aria-labelledby="tab-writing">
       <h2 class="list-title">Writing</h2>
       <ol>
-        {% for post in site.posts %}{% assign w = post.content | number_of_words %}
-        {% assign slug = post.url | split: '/' | last %}{% assign ptags = tagdata.posts[slug] %}
+        {% for post in site.posts %}{% assign slug = post.url | split: '/' | last %}{% assign ptags = tagdata.posts[slug] %}{% assign words = post.content | number_of_words %}
         <li class="item" data-slug="{{ slug }}" data-tags="{{ ptags | join: ' ' }}">
-          <a class="it" href="{{ post.url | prepend: site.baseurl }}"><span class="it-title">{{ post.title }}</span><span class="it-tags">{% for t in tagdata.order %}{% if ptags contains t %}<span class="t t-{{ t }}">{{ t }}</span>{% endif %}{% endfor %}</span><span class="it-meta">{{ post.date | date: "%Y" }}</span></a>
+          <a class="it" href="{{ post.url | relative_url }}"><span class="it-title">{{ post.title }}</span><span class="it-tags">{% for t in tagdata.order %}{% if ptags contains t %}<span class="t">{{ t }}</span>{% endif %}{% endfor %}</span><span class="it-meta">{{ post.date | date: "%Y" }}</span></a>
           <div class="pv">
-            <div class="pv-kicker">{{ post.date | date: "%-d %b %Y" }} · {{ w | divided_by: 230 | plus: 1 }} min read{% for t in tagdata.order %}{% if ptags contains t %} · <button type="button" class="t t-{{ t }}" data-tag="{{ t }}" title="Show {{ t }} posts">{{ t }}</button>{% endif %}{% endfor %}</div>
+            <div class="pv-kicker">{{ post.date | date: "%-d %b %Y" }} · {{ words | divided_by: 230 | plus: 1 }} min read{% for t in tagdata.order %}{% if ptags contains t %} · <button type="button" class="t" data-tag="{{ t }}" title="Show {{ t }} posts">{{ t }}</button>{% endif %}{% endfor %}</div>
             <h3 class="pv-title">{{ post.title }}</h3>
-            {% if post.description and post.description != "" %}<p class="pv-desc">{{ post.description }}</p>{% endif %}
-            <a class="pv-open" href="{{ post.url | prepend: site.baseurl }}">read <kbd>↵</kbd></a>
+            {% if post.description %}<p class="pv-desc">{{ post.description }}</p>{% endif %}
+            <a class="pv-open" href="{{ post.url | relative_url }}">read <kbd>↵</kbd></a>
           </div>
         </li>
         {% endfor %}
@@ -46,14 +47,14 @@ layout: default
     <div class="list" id="papers" role="tabpanel" aria-labelledby="tab-papers">
       <h2 class="list-title">Papers</h2>
       <ol>
-        {% for it in work.papers.items %}
+        {% for it in work.papers %}
         <li class="item" data-slug="{{ it.title | slugify }}">
-          <a class="it" href="{{ it.url }}"><span class="it-title">{{ it.title }}</span><span class="it-meta">{{ it.gutter }}</span></a>
+          <a class="it" href="{{ it.url }}"><span class="it-title">{{ it.title }}</span><span class="it-meta">{{ it.year }}</span></a>
           <div class="pv">
-            <div class="pv-kicker">{{ it.gutter }} · {{ it.meta }} · {{ it.credit }}</div>
+            <div class="pv-kicker">{{ it.year }} · {{ it.venue }} · {{ it.credit }}</div>
             <h3 class="pv-title">{{ it.title }}</h3>
             <p class="pv-desc">{{ it.summary }}</p>
-            <a class="pv-open" href="{{ it.url }}">open on {{ it.meta }} <kbd>↵</kbd></a>
+            <a class="pv-open" href="{{ it.url }}">open on {{ it.venue }} <kbd>↵</kbd></a>
           </div>
         </li>
         {% endfor %}
@@ -63,11 +64,11 @@ layout: default
     <div class="list" id="talks" role="tabpanel" aria-labelledby="tab-talks">
       <h2 class="list-title">Talks</h2>
       <ol>
-        {% for it in work.talks.items %}
+        {% for it in work.talks %}
         <li class="item" data-slug="{{ it.title | slugify }}">
-          {% if it.url %}<a class="it" href="{{ it.url }}">{% else %}<span class="it" tabindex="-1">{% endif %}<span class="it-title">{{ it.title }}</span><span class="it-meta">{{ it.gutter }}</span>{% if it.url %}</a>{% else %}</span>{% endif %}
+          {% if it.url %}<a class="it" href="{{ it.url }}">{% else %}<span class="it" tabindex="-1">{% endif %}<span class="it-title">{{ it.title }}</span><span class="it-meta">{{ it.venue }}</span>{% if it.url %}</a>{% else %}</span>{% endif %}
           <div class="pv">
-            <div class="pv-kicker">{{ it.gutter }} · {{ it.meta }}</div>
+            <div class="pv-kicker">{{ it.venue }} · {% if it.url %}video{% else %}unrecorded{% endif %}</div>
             <h3 class="pv-title">{{ it.title }}</h3>
             {% if it.url %}<a class="pv-open" href="{{ it.url }}">watch <kbd>↵</kbd></a>{% else %}<p class="pv-desc">Unrecorded.</p>{% endif %}
           </div>
@@ -79,7 +80,7 @@ layout: default
     <div class="list" id="projects" role="tabpanel" aria-labelledby="tab-projects">
       <h2 class="list-title">Tools and projects</h2>
       <ol>
-        {% for it in work.projects.items %}
+        {% for it in work.projects %}
         <li class="item" data-slug="{{ it.repo }}">
           <a class="it" href="https://github.com/{{ it.owner }}/{{ it.repo }}"><span class="it-title repo"><span class="owner">{{ it.owner }}/</span>{{ it.repo }}</span></a>
           <div class="pv">

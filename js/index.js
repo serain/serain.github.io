@@ -141,9 +141,8 @@
     else if (k === 't') setTopic(topics[(topics.indexOf(topic) + 1) % (topics.length + 1)] || null);
     else if (k === 'Escape' && topic && !document.body.classList.contains('egg-on')) setTopic(null);
     else handled = false;
-    if (handled) { e.preventDefault(); finder.classList.add('kbd'); }
+    if (handled) e.preventDefault();
   });
-  document.addEventListener('mousemove', function () { finder.classList.remove('kbd'); }, { passive: true });
 
   function fromHash(scroll) {
     var h = location.hash.slice(1).split('/');

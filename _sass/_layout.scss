@@ -1,0 +1,87 @@
+// Page frame: masthead, intro, columns.
+
+.masthead, .page {
+  position: relative;
+  z-index: 1;
+  max-width: calc(var(--measure) + 40px);
+  margin: 0 auto;
+  padding: 0 20px;
+}
+// posts keep a 700px reading measure; the home page is a wide sheet
+.is-home { --measure: 1040px; }
+.page { padding-bottom: 96px; }
+
+/* masthead */
+.masthead {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: 12px 24px;
+  padding-top: 28px;
+  padding-bottom: 28px;
+}
+.brand { display: flex; align-items: center; gap: 10px; color: var(--ink); text-decoration: none; }
+.brand-avatar { display: block; width: 18px; height: 18px; margin: 2px; image-rendering: pixelated; }
+.brand-name { font: 600 13px/1.7 var(--font-mono); letter-spacing: 0.01em; }
+.brand-name::before { content: "~/"; color: var(--accent); }
+.nav { display: flex; align-items: center; gap: 6px 22px; }
+
+// icon links: small marks with generous, non-overlapping hit areas
+.social { display: inline-flex; align-items: center; gap: 16px; }
+.social a, .theme-toggle {
+  display: inline-flex;
+  padding: 14px 8px;
+  margin: -14px -8px;
+  color: var(--muted);
+  transition: color 120ms;
+}
+.social a:hover, .social a:focus-visible,
+.theme-toggle:hover, .theme-toggle:focus-visible { color: var(--accent); }
+.social svg, .theme-toggle svg { width: 15px; height: 15px; fill: currentColor; }
+
+// theme toggle: a pixel sun at night, a pixel moon by day
+.theme-toggle {
+  position: relative;
+  margin: -14px -8px -14px 6px;
+  padding: 14px 8px 14px 17px; // 1px divider + 16px
+  border: 0;
+  background: none;
+  cursor: pointer;
+}
+// the divider spans the icon, not the enlarged hit area
+.theme-toggle::before { content: ""; position: absolute; top: 14px; bottom: 14px; left: 0; border-left: 1px solid var(--rule); }
+.theme-toggle .i-moon { display: none; }
+[data-theme="light"] .theme-toggle .i-moon { display: block; }
+[data-theme="light"] .theme-toggle .i-sun { display: none; }
+
+/* intro */
+.intro { max-width: 33em; margin: 80px 0 56px; transition: opacity 260ms; }
+.intro-hello { margin: 0 0 16px; font-size: 3.1rem; font-weight: 500; letter-spacing: -0.01em; }
+.intro-bio { margin: 0; font-size: 1.04em; }
+// "Hey!" with the old blog's brush stroke, fading out to the right
+.hey { position: relative; display: inline-block; }
+.hey::after {
+  content: "";
+  position: absolute;
+  left: 0.04em;
+  right: -0.35em;
+  bottom: 0.02em;
+  height: 7px;
+  background: linear-gradient(to right, var(--accent) 35%, transparent);
+  -webkit-mask: url("/images/fun-line.png") 0 0 / 100% 100% no-repeat;
+          mask: url("/images/fun-line.png") 0 0 / 100% 100% no-repeat;
+}
+// the intro steps back while the easter egg is being played
+.egg-on .intro { opacity: 0.07; pointer-events: none; }
+
+// leave room for the egg beside the intro (see _egg.scss for its sizes)
+@media (max-width: 1239px) {
+  .intro { max-width: calc(100% - 234px); }
+}
+@media (max-width: 760px) {
+  .intro-hello { font-size: 2.4rem; }
+}
+@media (max-width: 680px) {
+  .intro { max-width: none; margin-top: 136px; }
+}

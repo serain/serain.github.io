@@ -3,7 +3,6 @@ layout: post
 title: "Security advantages of pull-based CD pipelines"
 date: 2020-01-04T23:00:55+00:00
 author: alxk
-sitemap: false
 keywords: "security kubernetes docker ci cd"
 description: "Securing CI/CD pipelines with a pull-based approach"
 ---

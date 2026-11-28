@@ -3,7 +3,6 @@ layout: post
 title: "Captioning images for retrieval: frontier vs 8B"
 date: 2026-08-20T11:00:00+00:00
 author: alxk
-sitemap: false
 keywords: "ai rag vlm embeddings retrieval"
 description: "Is a frontier multimodal model worth it over a small VLM for captioning photos in a RAG pipeline? Benchmarking Opus 5, Qwen3-VL-8B and Ministral on MS COCO retrieval."
 ---

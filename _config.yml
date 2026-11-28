@@ -1,29 +1,44 @@
-# Site settings ...
-uri: alex.kaskaso.li
+# Site
+title: alxk's stdout
+tagline: Security and platform engineering
 url: https://alex.kaskaso.li
-name: Alex Kaskasoli
-title: alxk's blog
-email: alex@kaskaso.li
-author: alxk
 baseurl: ""
-keywords: "hacking, security, devops, devsecops, kubernetes"
+author: alxk
 description: "alxk is a security and platform engineer with a decade in the field. He started the AI cybersecurity evaluations programme at Google DeepMind, which grew to run most of its dangerous capability evaluations. He also threat modelled AI deployments and worked on adversarial testing of image and text watermarking for generative models. Before that, he owned platform and security programmes at two tech scale-ups."
-social_username: serain
 github_username: serain
 twitter_username: alxk7i
 linkedin_username: alexkaskasoli
 
-  # Build settings ...
-sass:
-  style: compressed
+# SEO (jekyll-seo-tag): Open Graph, Twitter cards and JSON-LD
+logo: /images/avatar.png
+twitter:
+  username: alxk7i
+  card: summary
+social:
+  name: Alex Kaskasoli
+  links:
+    - https://github.com/serain
+    - https://x.com/alxk7i
+    - https://www.linkedin.com/in/alexkaskasoli/
+
+defaults:
+  - scope: { path: "" }
+    values:
+      image: /images/avatar.png
+  # the resumes are shared by direct link only: keep them out of the sitemap
+  - scope: { path: "resume.pdf" }
+    values: { sitemap: false }
+  - scope: { path: "offsec_resume.pdf" }
+    values: { sitemap: false }
+
+# Build
 markdown: kramdown
 highlighter: rouge
-auto_ids: true
-encoding: "utf-8"
 permalink: /post/:title
-
-  # Plugins ...
+sass:
+  style: compressed
 plugins:
+  - jekyll-seo-tag
   - jekyll-sitemap
   - jemoji
 

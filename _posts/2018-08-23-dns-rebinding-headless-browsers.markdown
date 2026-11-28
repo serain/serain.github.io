@@ -3,7 +3,6 @@ layout: post
 title: "DNS Rebinding Headless Browsers"
 date: 2018-08-23T18:18:55+00:00
 author: alxk
-sitemap: false
 keywords: "dns rebinding headless browsers dref"
 description: "DNS rebinding headless browsers with dref"
 ---

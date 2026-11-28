@@ -1,0 +1,50 @@
+// Reset, page ground and shared elements.
+
+*, *::before, *::after { box-sizing: border-box; }
+html { -webkit-text-size-adjust: 100%; scroll-behavior: smooth; }
+
+body {
+  position: relative;
+  margin: 0;
+  overflow-x: hidden;
+  color: var(--ink);
+  font: var(--fs)/1.7 var(--font-body);
+  text-rendering: optimizeLegibility;
+  -webkit-font-smoothing: antialiased;
+  // paper grain: fine bumps lit from the upper left, soft-light blended so
+  // they lighten and darken the paper without tinting it
+  background-color: var(--bg);
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='300' height='300'%3E%3Cfilter id='f'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.75' numOctaves='4' stitchTiles='stitch'/%3E%3CfeDiffuseLighting surfaceScale='2' lighting-color='%23fff'%3E%3CfeDistantLight azimuth='225' elevation='35'/%3E%3C/feDiffuseLighting%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23f)' opacity='.35'/%3E%3C/svg%3E");
+  background-size: 300px;
+  background-blend-mode: soft-light;
+}
+
+// dithered band along the top edge, fading out to the left
+body::before {
+  content: "";
+  display: block;
+  height: 4px;
+  color: var(--accent);
+  background: var(--dither);
+  -webkit-mask-image: linear-gradient(to left, #000, transparent 85%);
+          mask-image: linear-gradient(to left, #000, transparent 85%);
+}
+
+h1, h2, h3, h4 { font-family: var(--font-head); font-weight: 600; line-height: 1.2; }
+a { color: var(--ink); }
+img { max-width: 100%; height: auto; }
+::selection { background: var(--accent); color: var(--bg); }
+
+kbd {
+  display: inline-block;
+  min-width: 1.5em;
+  padding: 0 4px;
+  margin: 0 1px;
+  font: 10.5px/1.6 var(--font-mono);
+  text-align: center;
+  color: var(--ink);
+  background: var(--kbd-bg);
+  border: 1px solid var(--rule);
+  border-bottom-width: 2px;
+  border-radius: 3px;
+}

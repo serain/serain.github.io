@@ -3,7 +3,6 @@ layout: post
 title: "AWS Org Logging: Centralization"
 date: 2021-06-05T11:00:00+00:00
 author: alxk
-sitemap: false
 keywords: "security terraform cicd"
 description: "Centralizing infrastructure logs in a large AWS organization."
 ---

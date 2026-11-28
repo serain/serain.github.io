@@ -3,7 +3,6 @@ layout: post
 title: "Least-privilege agents: runtime brokering and policy engines"
 date: 2026-08-26T11:00:00+00:00
 author: alxk
-sitemap: false
 keywords: "security ai agents kubernetes rbac opa vault"
 description: "How to tightly scope an agent's privileges at runtime, using an SRE agent on Kubernetes as a worked example: credential brokering with Vault, policy engines with OPA, and enforcement points outside the agent container."
 ---

@@ -1,9 +1,9 @@
 <header class="masthead">
-  <a class="brand" href="{{ site.baseurl }}/">
-    <img class="brand-avatar" src="{{ site.baseurl }}/images/avatar.png" alt="">
+  <a class="brand" href="{{ '/' | relative_url }}">
+    <img class="brand-avatar" src="{{ '/images/avatar-64.png' | relative_url }}" width="18" height="18" alt="">
     <span class="brand-name">{{ site.author }}</span>
   </a>
-  <nav class="nav">
+  <nav class="nav" aria-label="Elsewhere">
     {% include social.html %}
     {% include theme-toggle.html %}
   </nav>
