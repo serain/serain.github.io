@@ -1,6 +1,6 @@
 ---
 layout: post
-title: "Org-scale appsec harnesses with better coverage guarantees"
+title: "Org-scale appsec harnesses on a token budget, with coverage guarantees"
 date: 2026-11-28T09:00:00+00:00
 author: alxk
 keywords: "security appsec ai agents codeql kubernetes taint analysis"
