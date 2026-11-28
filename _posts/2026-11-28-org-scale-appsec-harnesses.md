@@ -70,7 +70,7 @@ Overall, this is more token efficient than the blackbox and full-loop approaches
 
 ## Taking it further
 
-Above I said this works for vulnerability classes with well-defined sinks we can query, but the map is useful beyond queryable sinks. We know every endpoint that's reachable from the internet, directly or via service hops, so those are leads to investigate too: is there auth/z here, does that make sense for how exposed it is, does this chain vibe with business logic?
+Above I said this works for vulnerability classes with well-defined sinks we can query, but the map is useful beyond queryable sinks. We know every endpoint that's reachable from the internet, directly or via service hops, and which data the attacker controls on it and where that data goes, so those are leads to investigate too: is there auth/z here, does that make sense for how exposed it is, does this chain vibe with business logic?
 
 What's reachable from the internet is also just one starting point. Swap it for a compromised 3P pod somewhere, or someone who got onto the internal network with some user token, and we know what they can reach, what they control and which sinks they can get to (we'd need to model things like mesh policies, identity etc, of course). We can generate leads to investigate from those vantage points.
 
