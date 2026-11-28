@@ -4,7 +4,7 @@ title: "Security advantages of pull-based CD pipelines"
 date: 2020-01-04T23:00:55+00:00
 author: alxk
 keywords: "security kubernetes docker ci cd"
-description: "We need to turn our pipelines around and start pulling. Push-based CI/CD tools are a security hazard, and continuous deployment should only happen within the trust boundary of your production environment."
+description: "We need to turn our pipelines around and start pulling. Traditional push-based CI/CD tools are a security hazard. It’s true that some offer better security controls than others, but either way, there are tangible security benefits with pull-based pipelines. Continuous deployment can and should only be done within the trust boundary of your production environment. We now need a solid pull-based tool for building images to complement _flux_."
 ---
 
 # Pull-based CD pipelines
@@ -154,12 +154,3 @@ Such a service would have no network attack surface and wouldn't risk leaking an
 
 I've been playing around with a proof-of-concept that polls repos and uses Google's [_kaniko_](https://github.com/GoogleContainerTools/kaniko) to build images in a safe location.
 
-## TL;DR
-
-We need to turn our pipelines around and start pulling.
-
-Traditional push-based CI/CD tools are a security hazard. It’s true that some offer better security controls than others, but either way, there are tangible security benefits with pull-based pipelines.
-
-Continuous deployment can and should only be done within the trust boundary of your production environment.
-
-We now need a solid pull-based tool for building images to complement _flux_.

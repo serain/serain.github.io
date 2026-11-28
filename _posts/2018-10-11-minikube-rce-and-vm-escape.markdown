@@ -4,12 +4,10 @@ title: "Minikube RCE & VM Escape"
 date: 2018-10-11T16:02:48+00:00
 author: alxk
 keywords: "minikube rce dns rebinding"
-description: "I found the Kubernetes dashboard on Minikube was vulnerable to DNS rebinding (CVE-2018-1002103). Visiting a malicious page is enough to get code execution in the Minikube VM and, on VirtualBox, VMware Fusion or xhyve, to escape onto the host by mounting the user's home directory."
+description: "In October 2018 I found that the Kubernetes dashboard service on Minikube was vulnerable to DNS rebinding attacks that could lead to remote code execution on the host. `CVE-2018-1002103` was assigned to the issue."
 ---
 
 # Minikube RCE & VM Escape
-
-In October 2018 I found that the Kubernetes dashboard service on Minikube was vulnerable to DNS rebinding attacks that could lead to remote code execution on the host. `CVE-2018-1002103` was assigned to the issue.
 
 ## Note
 

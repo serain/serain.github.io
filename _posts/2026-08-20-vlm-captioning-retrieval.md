@@ -9,8 +9,6 @@ description: "I wanted to know if there was any substantial difference between a
 
 # Captioning images for retrieval: frontier vs 8B
 
-TL;DR I wanted to know if there was any substantial difference between a frontier model and a small VLM for simple captioning of photos in a RAG pipeline. The answer is no, confirming priors.
-
 The experiment was conducted end to end with Claude Code in ~30 minutes, with human steering. This blog post was written entirely by the human in question (me).
 
 ## Introduction

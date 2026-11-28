@@ -36,7 +36,7 @@ layout: default
           <div class="pv">
             <div class="pv-kicker">{{ post.date | date: "%-d %b %Y" }} · {{ words | divided_by: 230 | plus: 1 }} min read{% for t in tagdata.order %}{% if ptags contains t %} · <button type="button" class="t" data-tag="{{ t }}" title="Show {{ t }} posts">{{ t }}</button>{% endif %}{% endfor %}</div>
             <h3 class="pv-title">{{ post.title }}</h3>
-            {% if post.description %}<p class="pv-desc">{{ post.description }}</p>{% endif %}
+            {% if post.description %}<p class="pv-desc">{{ post.description | markdownify | strip_html | strip }}</p>{% endif %}
             <a class="pv-open" href="{{ post.url | relative_url }}">read <kbd>↵</kbd></a>
           </div>
         </li>
