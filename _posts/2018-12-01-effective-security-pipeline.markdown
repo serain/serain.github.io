@@ -1,5 +1,4 @@
 ---
-crosspost_to_medium: true
 layout: post
 title: "Security-focused CI/CD Pipeline"
 date: 2018-12-01T23:03:25+00:00

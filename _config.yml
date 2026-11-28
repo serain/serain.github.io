@@ -26,4 +26,10 @@ permalink: /post/:title
 plugins:
   - jekyll-sitemap
   - jemoji
-    # - jekyll-crosspost-to-medium
+
+# Not part of the site
+exclude:
+  - Makefile
+  - Dockerfile
+  - README.md
+  - LICENSE

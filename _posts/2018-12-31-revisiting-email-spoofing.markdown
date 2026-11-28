@@ -1,5 +1,4 @@
 ---
-crosspost_to_medium: true
 layout: post
 title: "Revisiting Email Spoofing"
 date: 2018-12-31T18:58:35+00:00
