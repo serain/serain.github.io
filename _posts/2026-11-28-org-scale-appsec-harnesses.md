@@ -34,14 +34,14 @@ This means we can:
 4. Trace those data parameters down to the _outbound_ requests of those services (CodeQL)
 5. Enrich with more contextual data from our cloud infra or infra as a code (like NetworkPolicy)
 
-None of these steps are new on their own; code-to-cloud tools like [Wiz](https://wiz.io/blog/the-missing-link-in-code-to-cloud-visibility-is-finally-here) already trace running images back to their repos and flag how exposed they are. What I haven't seen in tooling is following the actual data parameters across services, and turning that into a finite set of leads an agent can work through.
-
 We're now in a position to map the flow of data parameters that are internet exposed and user controlled down through our services.
 
 <figure>
   <a href="{{ site.url }}/images/posts/org-scale-appsec-harnesses/chain.svg"><img src="{{ site.url }}/images/posts/org-scale-appsec-harnesses/chain.svg" alt="A chain through the map: internet request, Ingress, orders service, billing service, SQL sink. body.tenant_id flows across both services into a bound SQL argument and becomes a lead; body.note is not forwarded; a call to analytics is denied by NetworkPolicy"></a></figure>
 
 Most of this mapping can be done with deterministic static rules, and maybe a sprinkle of LLM magic on top.
+
+None of these steps are new on their own; code-to-cloud tools like [Wiz](https://wiz.io/blog/the-missing-link-in-code-to-cloud-visibility-is-finally-here) already trace running images back to their repos and flag how exposed they are. What I haven't seen yet is tooling that follows the actual data parameters across services, and turns that into a finite set of leads for appsec agents to churn through.
 
 ## Cross-service taint analysis and lead generation
 
