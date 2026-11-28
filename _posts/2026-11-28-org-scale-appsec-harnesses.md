@@ -43,6 +43,7 @@ None of these steps are new on their own; code-to-cloud tools like [Wiz](https:/
 ## Cross-service taint analysis and lead generation
 
 With this map in hand, we can do some taint analysis and query code sinks across our services.
+CodeQL only sees one repo at a time, but the map tells us which endpoint each outbound call lands on, so we can stitch the per-service flows into chains.
 
 * "Give me all chains that go from user data input down to an outbound request (SSRF)"
 * "Give me all chains that go from user data input down to a SQL query, bound or not (SQLi, IDOR...)"
