@@ -8,8 +8,6 @@ keywords: "security appsec ai agents codeql kubernetes taint analysis"
 description: "Mapping internet-exposed, user-controlled data from ingress through services down to code sinks, so appsec agents get well defined leads and we get coverage we can account for."
 ---
 
-# Org-scale appsec harnesses with better coverage guarantees
-
 ## Intro
 
 Nicholas Carlini from Anthropic ([Black-hat LLMs, [un]prompted 2026](https://www.youtube.com/watch?v=1sd26pWhfmg)) half-jokingly says his harness for finding critical 0-days is a 10 line bash script that feeds every file in a repo to a frontier model with a prompt to find vulnz here plz. That approach is effective, but it is better suited to a frontier lab with infinite tokens and trying to prove a point!
