@@ -1,177 +1,103 @@
 ---
 layout: default
 ---
+{% include intro.html %}
 
-<div class="home">
-  <div class="content-col-wrapper">
-    <div class="content-col">
-      <div class="dummy">
-        <div class="bio">
-          <b><span class="big">Hey!</span></b> {{ site.description }}
-        </div>
+{% assign work = site.data.work %}
+{% assign tagdata = site.data.tags %}
+<!--
+  The index: three panes in the manner of ranger / Miller columns.
+  [sections] [items in the section] [preview of the selected item]
+  Without JS every section renders as a plain stacked list.
+-->
+<script>document.documentElement.classList.add('js')</script>
+<section class="finder" id="index" aria-label="Index" data-topics="{{ tagdata.order | join: ' ' }}">
+  <div class="finder-head" aria-hidden="true">
+    <span class="fh-path">~/alxk/<b class="fh-dir">writing</b>/</span>
+    <span class="fh-hint"><kbd>j</kbd><kbd>k</kbd> move <kbd>h</kbd><kbd>l</kbd> section <kbd>↵</kbd> open <kbd>t</kbd> topic</span>
+  </div>
 
-        <div class="section">
-          <div class="section-title">
-            ❏ <b><span class="big">Papers.</span></b>
-            <span class="post-meta">Credited as a collaborator.</span>
-          </div>
+  <div class="dirs" role="tablist" aria-label="Sections">
+    <a class="dir" role="tab" id="tab-writing" href="#writing" aria-controls="writing" data-key="1"><span class="d-name">writing/</span><span class="d-n">{{ site.posts | size }}</span></a>
+    <a class="dir" role="tab" id="tab-papers" href="#papers" aria-controls="papers" data-key="2"><span class="d-name">papers/</span><span class="d-n">{{ work.papers.items | size }}</span></a>
+    <a class="dir" role="tab" id="tab-talks" href="#talks" aria-controls="talks" data-key="3"><span class="d-name">talks/</span><span class="d-n">{{ work.talks.items | size }}</span></a>
+    <a class="dir" role="tab" id="tab-projects" href="#projects" aria-controls="projects" data-key="4"><span class="d-name">projects/</span><span class="d-n">{{ work.projects.items | size }}</span></a>
+  </div>
 
-          <div class="projects">
-            <ul class="post-list">
-              <li class="titlepost">
-                <a class="post-link" href="https://arxiv.org/abs/2510.09263"
-                  >SynthID-Image: Watermarking at Internet Scale (2025)</a
-                >
-              </li>
-              <li class="titlepost">
-                <a class="post-link" href="https://arxiv.org/abs/2507.06261"
-                  >Gemini 2.5 Technical Report (2025)</a
-                >
-              </li>
-              <li class="titlepost">
-                <a
-                  class="post-link"
-                  href="https://www.nature.com/articles/s41586-024-08025-4"
-                  >Scalable Watermarking for LLM Outputs (Nature, 2024)</a
-                >
-              </li>
-              <li class="titlepost">
-                <a class="post-link" href="https://arxiv.org/abs/2403.13793"
-                  >Evaluating Frontier Models for Dangerous Capabilities (2024)</a
-                >
-              </li>
-              <li class="titlepost">
-                <a class="post-link" href="https://arxiv.org/abs/2312.11805"
-                  >Gemini: A Family of Multimodal Models (2023)</a
-                >
-              </li>
-            </ul>
-          </div>
-        </div>
-
-        <div class="section">
-          <div class="section-title">⚐ <b><span class="big">Talks.</span></b></div>
-
-          <div class="projects">
-            <ul class="post-list">
-              <li class="titlepost">
-                <a
-                  class="post-link"
-                  href="https://www.youtube.com/watch?v=Gf0sqqHnHOU"
-                  >GitOops! All Paths Lead To Clouds (BSides London)</a
-                >
-              </li>
-              <li class="titlepost">
-                <a class="post-link"
-                  >Client-side attacks for Red Teams (DC4420, unrecorded)</a
-                >
-              </li>
-              <li class="titlepost">
-                <a
-                  class="post-link"
-                  href="https://www.youtube.com/watch?v=aR4bfpamki8"
-                  >Neo4j Live: GitOops</a
-                >
-              </li>
-            </ul>
-          </div>
-        </div>
-
-        <div class="section">
-          <div class="section-title">
-            ♨ <b><span class="big">Tools and projects.</span></b>
-          </div>
-
-          <div class="projects">
-            <ul class="post-list">
-              <li class="titlepost">
-                <a
-                  class="post-link"
-                  href="https://github.com/serain/crack-sec-eng-interviews"
-                  >Cracking the Security Engineer Interviews</a
-                >
-              </li>
-              <li class="titlepost">
-                <a class="post-link" href="https://github.com/ovotech/gitoops"
-                  >gitoops (GitHub attack path mapping)</a
-                >
-              </li>
-              <li class="titlepost">
-                <a
-                  class="post-link"
-                  href="https://github.com/ovotech/iam-service-account-controller"
-                  >iam-service-account-controller (k8s controller)</a
-                >
-              </li>
-              <li class="titlepost">
-                <a class="post-link" href="https://github.com/serain/bbrecon"
-                  >Bug Bounty Recon (bbrecon)</a
-                >
-              </li>
-              <li class="titlepost">
-                <a class="post-link" href="https://github.com/mwrlabs/dref"
-                  >DNS Rebinding Exploitation Framework (dref)</a
-                >
-              </li>
-              <li class="titlepost">
-                <a class="post-link" href="https://github.com/serain/mailspoof"
-                  >mailspoof</a
-                >
-              </li>
-              <li class="titlepost">
-                <a class="post-link" href="https://github.com/serain/netmap.js"
-                  >netmap.js</a
-                >
-              </li>
-              <li class="titlepost">
-                <a class="post-link" href="https://github.com/serain/k8s-lab"
-                  >Kubernetes Lab (k8s from Terraform/Ansible)</a
-                >
-              </li>
-            </ul>
-          </div>
-        </div>
-
-        <!-- <div class="photos">
-                <a href="https://www.instagram.com/p/BCI1dwchQX5/" class="p0 photo" target="_blank">
-                  <img alt="Vectisaurus Fruitadens Rajasaurus Empaterias." src="{{ site.baseurl }}/images/ig_1.jpg">
-                </a>
-                <a href="https://www.instagram.com/p/BCI1dwchQX5/" class="p1 photo" target="_blank">
-                  <img alt="Zombie ipsum reversus ab viral inferno." src="{{ site.baseurl }}/images/ig_2.jpg">
-                </a>
-                <a href="https://www.instagram.com/p/BCI1dwchQX5/" class="p2 photo" target="_blank">
-                  <img alt="Marshmallow cookie jelly beans cake brownie." src="{{ site.baseurl }}/images/ig_3.jpg">
-                </a>
-                <a href="https://www.instagram.com/p/BCI1dwchQX5/" class="p3 photo" target="_blank">
-                  <img alt="Lorem ipsum dolor sit amet." src="{{ site.baseurl }}/images/ig_4.jpg">
-                </a>
-                <a href="https://www.instagram.com/p/BCI1dwchQX5/" class="p4 photo" target="_blank">
-                  <img alt="Lewisuchus Poekilopleuron Opisthocoelicaudia Xixiasaurus." src="{{ site.baseurl }}/images/ig_5.jpg">
-                </a>
-                <div class="caption c0">Vectisaurus Fruitadens Rajasaurus Empaterias.</div>
-                <div class="caption c1">Zombie ipsum reversus ab viral inferno.</div>
-                <div class="caption c2">Marshmallow cookie jelly beans cake brownie.</div>
-                <div class="caption c3">Lorem ipsum dolor sit amet.</div>
-                <div class="caption c4">Lewisuchus Poekilopleuron Opisthocoelicaudia Xixiasaurus.</div>
-              </div><br> -->
-
-        <div class="section">
-          <div class="section-title">✍ <b><span class="big">Posts.</span></b></div>
-        </div>
-      </div>
-      <ul class="post-list">
-        {% for post in site.posts %}
-        <li class="titlepost">
-          <a class="post-link" href="{{ post.url | prepend: site.baseurl }}"
-            >{{ post.title }}</a
-          >
-          <div class="datepost">
-            <span class="post-meta">{{ post.date | date: "%-d %b %Y" }}</span>
+  <div class="lists">
+    <div class="list" id="writing" role="tabpanel" aria-labelledby="tab-writing">
+      <h2 class="list-title">Writing</h2>
+      <ol>
+        {% for post in site.posts %}{% assign w = post.content | number_of_words %}
+        {% assign slug = post.url | split: '/' | last %}{% assign ptags = tagdata.posts[slug] %}
+        <li class="item" data-slug="{{ slug }}" data-tags="{{ ptags | join: ' ' }}">
+          <a class="it" href="{{ post.url | prepend: site.baseurl }}"><span class="it-title">{{ post.title }}</span><span class="it-tags">{% for t in tagdata.order %}{% if ptags contains t %}<span class="t t-{{ t }}">{{ t }}</span>{% endif %}{% endfor %}</span><span class="it-meta">{{ post.date | date: "%Y" }}</span></a>
+          <div class="pv">
+            <div class="pv-kicker">{{ post.date | date: "%-d %b %Y" }} · {{ w | divided_by: 230 | plus: 1 }} min read{% for t in tagdata.order %}{% if ptags contains t %} · <button type="button" class="t t-{{ t }}" data-tag="{{ t }}" title="Show {{ t }} posts">{{ t }}</button>{% endif %}{% endfor %}</div>
+            <h3 class="pv-title">{{ post.title }}</h3>
+            {% if post.description and post.description != "" %}<p class="pv-desc">{{ post.description }}</p>{% endif %}
+            <a class="pv-open" href="{{ post.url | prepend: site.baseurl }}">read <kbd>↵</kbd></a>
           </div>
         </li>
         {% endfor %}
-      </ul>
+      </ol>
     </div>
-    {% include nav.html %}
+
+    <div class="list" id="papers" role="tabpanel" aria-labelledby="tab-papers">
+      <h2 class="list-title">Papers</h2>
+      <ol>
+        {% for it in work.papers.items %}
+        <li class="item" data-slug="{{ it.title | slugify }}">
+          <a class="it" href="{{ it.url }}"><span class="it-title">{{ it.title }}</span><span class="it-meta">{{ it.gutter }}</span></a>
+          <div class="pv">
+            <div class="pv-kicker">{{ it.gutter }} · {{ it.meta }} · {{ it.credit }}</div>
+            <h3 class="pv-title">{{ it.title }}</h3>
+            <p class="pv-desc">{{ it.summary }}</p>
+            <a class="pv-open" href="{{ it.url }}">open on {{ it.meta }} <kbd>↵</kbd></a>
+          </div>
+        </li>
+        {% endfor %}
+      </ol>
+    </div>
+
+    <div class="list" id="talks" role="tabpanel" aria-labelledby="tab-talks">
+      <h2 class="list-title">Talks</h2>
+      <ol>
+        {% for it in work.talks.items %}
+        <li class="item" data-slug="{{ it.title | slugify }}">
+          {% if it.url %}<a class="it" href="{{ it.url }}">{% else %}<span class="it" tabindex="-1">{% endif %}<span class="it-title">{{ it.title }}</span><span class="it-meta">{{ it.gutter }}</span>{% if it.url %}</a>{% else %}</span>{% endif %}
+          <div class="pv">
+            <div class="pv-kicker">{{ it.gutter }} · {{ it.meta }}</div>
+            <h3 class="pv-title">{{ it.title }}</h3>
+            {% if it.url %}<a class="pv-open" href="{{ it.url }}">watch <kbd>↵</kbd></a>{% else %}<p class="pv-desc">Unrecorded.</p>{% endif %}
+          </div>
+        </li>
+        {% endfor %}
+      </ol>
+    </div>
+
+    <div class="list" id="projects" role="tabpanel" aria-labelledby="tab-projects">
+      <h2 class="list-title">Tools and projects</h2>
+      <ol>
+        {% for it in work.projects.items %}
+        <li class="item" data-slug="{{ it.repo }}">
+          <a class="it" href="https://github.com/{{ it.owner }}/{{ it.repo }}"><span class="it-title repo"><span class="owner">{{ it.owner }}/</span>{{ it.repo }}</span></a>
+          <div class="pv">
+            <div class="pv-kicker">github.com/{{ it.owner }}</div>
+            <h3 class="pv-title repo">{{ it.repo }}</h3>
+            {% if it.desc %}<p class="pv-desc">{{ it.desc }}</p>{% endif %}
+            <a class="pv-open" href="https://github.com/{{ it.owner }}/{{ it.repo }}">view source <kbd>↵</kbd></a>
+          </div>
+        </li>
+        {% endfor %}
+      </ol>
+    </div>
   </div>
-</div>
+
+  <div class="preview" aria-live="polite"></div>
+
+  <div class="status" aria-hidden="true">
+    <span class="st-mode">NORMAL</span>
+    <span class="st-path"></span>
+  </div>
+</section>

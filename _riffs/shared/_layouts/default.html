@@ -1,0 +1,13 @@
+<!DOCTYPE html>
+<html lang="en">
+{% include head.html %}
+<body class="riff-{{ site.riff }}{% if page.layout == 'post' %} is-post{% else %} is-home{% endif %}">
+  <div class="art" aria-hidden="true"><img src="{{ site.riff_art }}" alt=""></div>
+  {% include header.html %}
+  <main class="page">
+{{ content }}
+  </main>
+  {% include footer.html %}
+  {% include scripts.html %}
+</body>
+</html>

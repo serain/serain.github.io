@@ -1,14 +1,13 @@
 <!DOCTYPE html>
-<html>
+<html lang="en">
 {% include head.html %}
-  <body>
-{% include header.html %}
-  <div class="page-content">
-    <div class="wrapper">
+<body class="riff-{{ site.riff }}{% if page.layout == 'post' %} is-post{% else %} is-home{% endif %}">
+  {% if page.layout != 'post' %}{% include egg.html %}{% endif %}
+  {% include header.html %}
+  <main class="page">
 {{ content }}
-    </div>
-  </div>
-{% include footer.html %}
-  <script type="text/javascript" src="{{ "/js/min.js" | prepend: site.baseurl }}"></script>
- </body>
+  </main>
+  {% include footer.html %}
+  {% include scripts.html %}
+</body>
 </html>

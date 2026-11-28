@@ -1,0 +1,4 @@
+// The index keeps its frames (outer box, header rule, column rules) but drops
+// its lighter panel fill, so it sits on the same paper as the rest of the page.
+// Delete the `@import "paper-index";` line in css/main.scss to restore the fill.
+.finder { background: none; }

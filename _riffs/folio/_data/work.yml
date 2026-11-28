@@ -1,0 +1,57 @@
+# credit: as confirmed by alxk (Nov 2026)
+# summary: short AI summary of the abstract
+papers:
+  items:
+    - gutter: "2025"
+      title: "SynthID-Image: Watermarking at Internet Scale"
+      url: "https://arxiv.org/abs/2510.09263"
+      meta: "arXiv"
+      credit: "contributor"
+      summary: "How invisible watermarking of AI-generated images and video works at internet scale: the threat models, and the trade-offs between robustness, fidelity and security, in a system that has marked over ten billion images and frames."
+    - gutter: "2025"
+      title: "Gemini 2.5 Technical Report"
+      url: "https://arxiv.org/abs/2507.06261"
+      meta: "arXiv"
+      credit: "contributor"
+      summary: "The report behind Gemini 2.5 Pro and Flash: thinking models with state-of-the-art coding and reasoning, a long context that holds up to three hours of video, and agentic workflows."
+    - gutter: "2025"
+      title: "A Framework for Evaluating Emerging Cyberattack Capabilities of AI"
+      url: "https://arxiv.org/abs/2503.11917"
+      meta: "arXiv"
+      credit: "contributor"
+      summary: "A framework for evaluating how AI could enable cyberattacks across the whole attack chain. Built from over 12,000 real-world cases of AI in cyber incidents, it finds the attack phases where AI could most remove bottlenecks, and where defenders should focus."
+    - gutter: "2024"
+      title: "Scalable Watermarking for LLM Outputs"
+      url: "https://www.nature.com/articles/s41586-024-08025-4"
+      meta: "Nature"
+      credit: "contributor"
+      summary: "SynthID-Text, a production watermark for LLM text that only changes how tokens are sampled. Detection doesn't need the model, and a live test on nearly 20 million Gemini responses showed no loss in quality."
+    - gutter: "2024"
+      title: "Evaluating Frontier Models for Dangerous Capabilities"
+      url: "https://arxiv.org/abs/2403.13793"
+      meta: "arXiv"
+      credit: "core contributor"
+      summary: "A programme of dangerous capability evaluations piloted on Gemini 1.0, covering persuasion and deception, cyber-security, self-proliferation and self-reasoning. It found no strong dangerous capabilities, but flagged early warning signs."
+    - gutter: "2023"
+      title: "Gemini: A Family of Multimodal Models"
+      url: "https://arxiv.org/abs/2312.11805"
+      meta: "arXiv"
+      credit: "core contributor"
+      summary: "Introduces Gemini 1.0 (Ultra, Pro and Nano), models that understand image, audio, video and text. Ultra set the state of the art on 30 of 32 benchmarks and was the first model to reach human-expert performance on MMLU."
+
+talks:
+  items:
+    - { gutter: "BSides LDN", title: "GitOops! All Paths Lead To Clouds", url: "https://www.youtube.com/watch?v=Gf0sqqHnHOU", meta: "video" }
+    - { gutter: "DC4420", title: "Client-side attacks for Red Teams", meta: "unrecorded" }
+    - { gutter: "Neo4j Live", title: "GitOops", url: "https://www.youtube.com/watch?v=aR4bfpamki8", meta: "video" }
+
+projects:
+  items:
+    - { owner: "serain", repo: "crack-sec-eng-interviews", desc: "Cracking the Security Engineer Interviews" }
+    - { owner: "ovotech", repo: "gitoops", desc: "GitHub attack path mapping" }
+    - { owner: "ovotech", repo: "iam-service-account-controller", desc: "k8s controller" }
+    - { owner: "serain", repo: "bbrecon", desc: "Bug Bounty Recon" }
+    - { owner: "mwrlabs", repo: "dref", desc: "DNS Rebinding Exploitation Framework" }
+    - { owner: "serain", repo: "mailspoof" }
+    - { owner: "serain", repo: "netmap.js" }
+    - { owner: "serain", repo: "k8s-lab", desc: "Kubernetes Lab (k8s from Terraform/Ansible)" }

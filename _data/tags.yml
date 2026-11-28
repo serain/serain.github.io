@@ -1,0 +1,26 @@
+# Topics for posts, keyed by post slug. Five clusters, at most two tags a
+# post, shortest names that still read clearly. `order` is the display order
+# everywhere (sidebar, rows, preview), so the same tag always sits in the
+# same place and rows line up by topic.
+#   ai     AI security, agents, models
+#   ci     CI/CD and the software supply chain
+#   k8s    Kubernetes
+#   cloud  cloud accounts, AWS, cloud metadata
+#   dns    DNS-borne attacks: rebinding, mail spoofing
+# When this is ported to the real site, these move into each post's
+# front matter as `tags: [...]`.
+order: [ai, ci, k8s, cloud, dns]
+posts:
+  org-scale-appsec-harnesses: [ai, k8s]
+  ai-infrastructure-security: [ai, cloud]
+  least-privilege-agents: [ai, k8s]
+  vlm-captioning-retrieval: [ai]
+  gitoops: [ci]
+  aws-org-wide-logging: [cloud]
+  terraform-plan-rce: [ci]
+  pull-based-pipelines: [ci, k8s]
+  kubelet-from-anonymous-to-cluster-admin: [k8s]
+  revisiting-email-spoofing: [dns]
+  effective-security-pipeline: [ci]
+  minikube-rce-and-vm-escape: [k8s, dns]
+  dns-rebinding-headless-browsers: [cloud, dns]

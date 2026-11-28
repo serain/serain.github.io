@@ -1,0 +1,55 @@
+---
+layout: default
+---
+<section class="intro">
+  <h1 class="intro-hello">Hey, I'm Alex.<span class="cursor" aria-hidden="true"></span></h1>
+  <p class="intro-bio">{{ site.description | remove_first: "alxk is " | prepend: "I'm " | replace: " He started", " I started" | replace: " He also", " I also" | replace: "Before that, he", "Before that, I" }}</p>
+</section>
+
+<section class="block" id="writing">
+  <h2 class="block-title"><span>Writing</span><span class="count">{{ site.posts | size }}</span></h2>
+  <ol class="ledger">
+    {% for post in site.posts %}
+    <li class="row">
+      <time class="gutter" datetime="{{ post.date | date_to_xmlschema }}">{{ post.date | date: "%Y-%m-%d" }}</time>
+      <div class="main">
+        <a class="title" href="{{ post.url | prepend: site.baseurl }}">{{ post.title }}</a>
+        {% if post.description and post.description != "" %}<p class="desc">{{ post.description }}</p>{% endif %}
+      </div>
+      <span class="meta">{% assign w = post.content | number_of_words %}{{ w | divided_by: 230 | plus: 1 }} min</span>
+    </li>
+    {% endfor %}
+  </ol>
+</section>
+
+<div id="work">
+{% assign keys = "papers,talks" | split: "," %}{% for key in keys %}{% assign sec = site.data.work[key] %}
+<section class="block">
+  <h2 class="block-title"><span>{{ key | capitalize }}</span>{% if sec.note %}<small>{{ sec.note }}</small>{% endif %}<span class="count">{{ sec.items | size }}</span></h2>
+  <ol class="ledger compact">
+    {% for it in sec.items %}
+    <li class="row">
+      <span class="gutter">{{ it.gutter }}</span>
+      <div class="main">{% if it.url %}<a class="title" href="{{ it.url }}">{{ it.title }}</a>{% else %}<span class="title">{{ it.title }}</span>{% endif %}</div>
+      <span class="meta">{% if it.credit %}{{ it.credit }}{% else %}{{ it.meta }}{% endif %}</span>
+    </li>
+    {% endfor %}
+  </ol>
+</section>
+{% endfor %}
+
+<section class="block">
+  <h2 class="block-title"><span>Tools and projects</span><span class="count">{{ site.data.work.projects.items | size }}</span></h2>
+  <ol class="ledger compact repos">
+    {% for it in site.data.work.projects.items %}
+    <li class="row">
+      <span class="gutter">{{ it.owner }}/</span>
+      <div class="main">
+        <a class="title" href="https://github.com/{{ it.owner }}/{{ it.repo }}">{{ it.repo }}</a>
+        {% if it.desc %}<span class="desc">{{ it.desc }}</span>{% endif %}
+      </div>
+    </li>
+    {% endfor %}
+  </ol>
+</section>
+</div>

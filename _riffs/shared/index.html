@@ -1,0 +1,59 @@
+---
+layout: default
+---
+<section class="intro">
+  <h1 class="intro-hello">Hey, I'm Alex.</h1>
+  <p class="intro-bio">{{ site.description | remove_first: "alxk is " | prepend: "I'm " | replace: " He started", " I started" | replace: " He also", " I also" | replace: " he owned", " I owned" | replace: "Before that, he", "Before that, I" }}</p>
+</section>
+
+<section class="block" id="writing">
+  <h2 class="block-title">Writing</h2>
+  <ol class="entries">
+    {% for post in site.posts %}
+    <li class="entry">
+      <time class="entry-date" datetime="{{ post.date | date_to_xmlschema }}"><span class="d-full">{{ post.date | date: "%-d %b %Y" }}</span><span class="d-iso">{{ post.date | date: "%Y-%m-%d" }}</span></time>
+      <div class="entry-main">
+        <a class="entry-title" href="{{ post.url | prepend: site.baseurl }}">{{ post.title }}</a>
+        {% if post.description and post.description != "" %}<p class="entry-desc">{{ post.description }}</p>{% endif %}
+      </div>
+      <span class="entry-read">{% assign w = post.content | number_of_words %}{{ w | divided_by: 230 | plus: 1 }} min</span>
+    </li>
+    {% endfor %}
+  </ol>
+</section>
+
+<div id="work" class="work">
+<section class="block">
+  <h2 class="block-title">Papers <small>credited as a collaborator</small></h2>
+  <ul class="links">
+    <li><a href="https://arxiv.org/abs/2510.09263">SynthID-Image: Watermarking at Internet Scale</a> <span class="yr">2025</span></li>
+    <li><a href="https://arxiv.org/abs/2507.06261">Gemini 2.5 Technical Report</a> <span class="yr">2025</span></li>
+    <li><a href="https://www.nature.com/articles/s41586-024-08025-4">Scalable Watermarking for LLM Outputs</a> <span class="yr">Nature, 2024</span></li>
+    <li><a href="https://arxiv.org/abs/2403.13793">Evaluating Frontier Models for Dangerous Capabilities</a> <span class="yr">2024</span></li>
+    <li><a href="https://arxiv.org/abs/2312.11805">Gemini: A Family of Multimodal Models</a> <span class="yr">2023</span></li>
+  </ul>
+</section>
+
+<section class="block">
+  <h2 class="block-title">Talks</h2>
+  <ul class="links">
+    <li><a href="https://www.youtube.com/watch?v=Gf0sqqHnHOU">GitOops! All Paths Lead To Clouds</a> <span class="yr">BSides London</span></li>
+    <li><span class="nolink">Client-side attacks for Red Teams</span> <span class="yr">DC4420, unrecorded</span></li>
+    <li><a href="https://www.youtube.com/watch?v=aR4bfpamki8">Neo4j Live: GitOops</a></li>
+  </ul>
+</section>
+
+<section class="block">
+  <h2 class="block-title">Tools and projects</h2>
+  <ul class="links">
+    <li><a href="https://github.com/serain/crack-sec-eng-interviews">Cracking the Security Engineer Interviews</a></li>
+    <li><a href="https://github.com/ovotech/gitoops">gitoops</a> <span class="yr">GitHub attack path mapping</span></li>
+    <li><a href="https://github.com/ovotech/iam-service-account-controller">iam-service-account-controller</a> <span class="yr">k8s controller</span></li>
+    <li><a href="https://github.com/serain/bbrecon">bbrecon</a> <span class="yr">bug bounty recon</span></li>
+    <li><a href="https://github.com/mwrlabs/dref">dref</a> <span class="yr">DNS rebinding exploitation</span></li>
+    <li><a href="https://github.com/serain/mailspoof">mailspoof</a></li>
+    <li><a href="https://github.com/serain/netmap.js">netmap.js</a></li>
+    <li><a href="https://github.com/serain/k8s-lab">Kubernetes Lab</a> <span class="yr">k8s from Terraform/Ansible</span></li>
+  </ul>
+</section>
+</div>

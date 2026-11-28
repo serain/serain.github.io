@@ -1,0 +1,92 @@
+---
+---
+// Riff "Salon": LessWrong-ish cream, EB Garamond prose, Gill Sans UI,
+// a big watercolour landscape dissolving into the top-right corner.
+
+:root {
+  --bg: #F8F4EE;
+  --ink: rgba(0, 0, 0, 0.87);
+  --muted: rgba(0, 0, 0, 0.55);
+  --link: #4E8A55;
+  --accent: #5F9B65;
+  --rule: rgba(0, 0, 0, 0.1);
+  --code-bg: rgba(0, 0, 0, 0.045);
+  --font-body: 'EB Garamond', 'Palatino Linotype', Palatino, 'Book Antiqua', Georgia, serif;
+  --font-head: 'EB Garamond', 'Palatino Linotype', Palatino, Georgia, serif;
+  --font-ui: 'Gill Sans', 'Gill Sans MT', 'Lato', Calibri, sans-serif;
+  --font-mono: 'IBM Plex Mono', ui-monospace, Menlo, monospace;
+  --fs: 21px;
+  --fs-ui: 15px;
+  --lh: 1.55;
+  --measure: 720px;
+  --date-col: 6rem;
+}
+
+@import "riff-base";
+@import "highlight";
+
+.art {
+  width: min(46vw, 760px);
+  top: -40px;
+  right: -60px;
+  mix-blend-mode: multiply;
+  -webkit-mask-image: linear-gradient(to left, #000 45%, transparent 100%), linear-gradient(to bottom, #000 50%, transparent 92%);
+  -webkit-mask-composite: source-in;
+          mask-image: linear-gradient(to left, #000 45%, transparent 100%), linear-gradient(to bottom, #000 50%, transparent 92%);
+          mask-composite: intersect;
+}
+.is-post .art { opacity: 0.55; width: min(38vw, 620px); }
+// keep prose legible where it crosses the painting
+.page { --halo: 0 0 12px var(--bg), 0 0 4px var(--bg); }
+.intro, .post-head { text-shadow: var(--halo); }
+.masthead { max-width: none; padding-left: 28px; padding-right: 28px; }
+.brand-avatar { display: none; }
+.brand-name { font-family: var(--font-ui); text-transform: uppercase; letter-spacing: 0.22em; font-size: 15px; font-weight: 500; }
+.nav a { color: var(--ink); opacity: 0.7; }
+.nav a:hover { opacity: 1; }
+
+.intro { margin-top: 120px; }
+.intro-hello { font-size: 2.6rem; font-weight: 500; }
+
+.block-title { font-family: var(--font-ui); font-weight: 400; font-size: 1.25rem; color: var(--muted); border-bottom: 1px solid var(--rule); padding-bottom: 8px; margin-bottom: 0; }
+.block-title small { font-size: 0.75em; margin-left: 6px; }
+
+// LessWrong-style post rows
+.entry {
+  grid-template-columns: 1fr auto auto;
+  grid-template-areas: "title read date";
+  font-family: var(--font-ui);
+  padding: 9px 4px;
+  border-bottom: 1px solid var(--rule);
+}
+.entry:hover { background: rgba(0, 0, 0, 0.025); }
+.entry-main { grid-area: title; }
+.entry-read { grid-area: read; }
+.entry-date { grid-area: date; min-width: 6.5em; text-align: right; }
+.entry-title { font-size: 17px; }
+.entry-desc { display: none; }
+
+.links { margin-top: 10px; }
+.links a { color: var(--link); text-decoration: none; }
+.links a:hover { text-decoration: underline; }
+
+.post-head { margin-top: 110px; text-align: center; }
+.back { display: inline-block; }
+.post-title { font-size: 3.1rem; font-weight: 500; line-height: 1.1; }
+.post-meta { font-size: 16px; }
+.post-dek { font-style: italic; max-width: 32em; margin-left: auto; margin-right: auto; }
+.post-body h1, .post-body h2, .post-body h3 { font-family: var(--font-ui); font-weight: 500; }
+.post-body h2 { font-size: 1.45rem; }
+.post-body h3 { font-size: 1.15rem; }
+.post-body a { color: var(--link); text-decoration: none; }
+.post-body a:hover { text-decoration: underline; }
+.post-body blockquote { border-left: 3px solid var(--rule); }
+.post-nav a { font-family: var(--font-ui); font-size: 16px; }
+
+@media (max-width: 640px) {
+  .art { width: 120vw; right: -30vw; opacity: 0.55; }
+  .intro, .post-head { margin-top: 56px; }
+  .entry { grid-template-columns: 1fr; grid-template-areas: "date" "title"; }
+  .entry-date { text-align: left; }
+  .post-title { font-size: 2.3rem; }
+}

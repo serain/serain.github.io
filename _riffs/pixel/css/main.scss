@@ -1,0 +1,97 @@
+---
+---
+// Riff "Pixel": clean modern serif prose with a mono UI layer and a
+// dithered pixel mushroom, a nod to the original avatar and VT323 site.
+
+:root {
+  --bg: #FAFAF7;
+  --ink: #1C1E1B;
+  --muted: #6A6F68;
+  --link: #1F7A3A;
+  --accent: #1F7A3A;
+  --rule: #E3E4DE;
+  --code-bg: #F0F1EC;
+  --font-body: 'Source Serif 4', Georgia, serif;
+  --font-head: 'Source Serif 4', Georgia, serif;
+  --font-ui: 'JetBrains Mono', ui-monospace, Menlo, monospace;
+  --font-mono: 'JetBrains Mono', ui-monospace, Menlo, monospace;
+  --fs: 18.5px;
+  --fs-ui: 13.5px;
+  --lh: 1.7;
+  --measure: 700px;
+  --date-col: 6.6rem;
+  --radius: 0;
+}
+
+@import "riff-base";
+@import "highlight";
+
+// 4px dither band along the top edge
+body::before {
+  content: "";
+  display: block;
+  height: 6px;
+  background:
+    conic-gradient(var(--accent) 25%, transparent 0 50%, var(--accent) 0 75%, transparent 0) 0 0 / 4px 4px;
+  opacity: 0.85;
+}
+
+.art {
+  width: 240px;
+  top: 96px;
+  right: max(24px, calc((100vw - 740px) / 2 - 280px));
+  mix-blend-mode: multiply;
+}
+.art img { image-rendering: pixelated; }
+.is-post .art { width: 150px; opacity: 0.9; }
+
+.brand-avatar { display: block; }
+.brand-name { font-family: var(--font-ui); font-size: 14px; font-weight: 600; }
+.brand-name::before { content: "~/"; color: var(--accent); }
+.nav a::before { content: "/"; color: var(--rule); margin-right: 2px; }
+
+.intro { margin-top: 72px; max-width: 30em; }
+.intro-hello { font-family: var(--font-ui); font-size: 1.9rem; font-weight: 600; letter-spacing: -0.02em; }
+.intro-hello::after { content: "_"; color: var(--accent); animation: blink 1.1s steps(1) infinite; }
+@keyframes blink { 50% { opacity: 0; } }
+
+.block-title { font-family: var(--font-ui); font-size: 14px; font-weight: 600; }
+.block-title::before { content: "## "; color: var(--accent); }
+.block-title small { font-size: 12px; margin-left: 4px; }
+
+.entry { padding: 12px 10px; margin: 0 -10px; border-left: 3px solid transparent; }
+.entry:hover { background: #F2F3EE; border-left-color: var(--accent); }
+.d-full { display: none; }
+.d-iso { display: inline; }
+.entry-title { font-weight: 600; font-size: 1.08em; }
+.entry-desc { font-size: 0.88em; }
+
+.work { display: grid; grid-template-columns: 1fr 1fr; gap: 0 40px; }
+.work .block:last-child { grid-column: 1 / -1; }
+.work .links { font-size: 0.95em; }
+.links li::before { content: "› "; color: var(--accent); font-family: var(--font-ui); }
+.links a { text-decoration: none; }
+.links a:hover { text-decoration: underline; }
+
+.post-title { font-size: 2.5rem; font-weight: 700; letter-spacing: -0.02em; line-height: 1.12; max-width: 15em; }
+.post-dek { font-size: 1.1em; }
+.post-body h2 { font-size: 1.5rem; letter-spacing: -0.01em; }
+.post-body h2::before { content: "## "; font-family: var(--font-ui); font-size: 0.7em; color: var(--accent); }
+.post-body h3 { font-size: 1.2rem; }
+.post-body a { color: var(--link); }
+.post-body pre { border-left: 3px solid var(--accent); }
+.post-body blockquote { border-left-color: var(--accent); }
+
+@media (max-width: 1240px) {
+  .art { width: 170px; right: 20px; top: 100px; }
+  .intro { max-width: calc(100% - 190px); }
+}
+@media (max-width: 760px) {
+  .art { width: 120px; top: 118px; right: 16px; opacity: 0.9; }
+  .intro { max-width: none; }
+  .is-post .art { display: none; }
+  .work { grid-template-columns: 1fr; }
+}
+@media (max-width: 640px) {
+  .intro { margin-top: 140px; }
+}

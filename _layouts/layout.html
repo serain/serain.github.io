@@ -1,15 +1,4 @@
-<!DOCTYPE html>
-<html>
-{% include head.html %}
-  <body>
-{% include header.html %}
-  <div class="page-content">
-    <div class="wrapper-fit">
+---
+layout: default
+---
 {{ content }}
-    </div>
-    {% include nav.html %}
-  </div>
-{% include footer.html %}
-  <script type="text/javascript" src="{{ "/js/min.js" | prepend: site.baseurl }}"></script>
- </body>
-</html>

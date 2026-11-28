@@ -1,0 +1,84 @@
+// Dark theme and page chrome (theme toggle, footer).
+// Dark is "night paper": the same warm paper and grain, inverted. Near-black
+// with a hint of green-brown, cream ink, and the accent lifted towards a
+// phosphor green so it still reads as the site's green on a dark ground.
+// Dark is the default: the head script sets <html data-theme="dark"> unless
+// the toggle has stored "light". The prefers-color-scheme blocks below only
+// matter if that script doesn't run.
+
+@mixin dark-tokens {
+  --bg: #161714;
+  --ink: #E4E1D7;
+  --muted: #A3A097;
+  --faint: #6A6962;
+  --link: #E4E1D7;
+  --accent: #6CC487;
+  --rule: rgba(228, 225, 215, 0.14);
+  --code-bg: rgba(228, 225, 215, 0.06);
+  --tint: rgba(108, 196, 135, 0.12);
+  --kbd-bg: rgba(228, 225, 215, 0.06);
+  --status-bg: #0C0D0B;
+  --status-ink: rgba(228, 225, 215, 0.72);
+  color-scheme: dark;
+}
+:root[data-theme="dark"] { @include dark-tokens; }
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme="light"]) { @include dark-tokens; }
+}
+
+// values that were hard-coded for the light theme, now via tokens with the
+// light values as fallbacks
+kbd { background: var(--kbd-bg, rgba(255, 255, 255, 0.55)); }
+.finder { --tint: var(--tint-override, rgba(46, 125, 70, 0.085)); }
+.status { background: var(--status-bg, var(--ink)); color: var(--status-ink, rgba(245, 243, 238, 0.82)); }
+.intro-hello .hey::after { background: linear-gradient(to right, var(--accent) 0%, var(--accent) 35%, transparent 100%); }
+
+@mixin dark-fixes {
+  .finder { --tint-override: rgba(108, 196, 135, 0.12); }
+  // the grain is a soft-light lighting texture: gentler on a dark ground
+  body { background-blend-mode: soft-light; background-size: 300px; }
+  // light diagrams and screenshots in posts: take the glare off
+  .post-body img { filter: brightness(0.88) contrast(1.05); }
+  // brand avatar keeps its own colours but loses the white halo feel
+  .brand-avatar { filter: brightness(0.95); }
+  // the egg draws its paper in the exact page colour at night: no blending
+  .egg canvas { mix-blend-mode: normal; }
+  // code panels sit a step darker than the page
+  .post-body .highlight, .post-body pre.highlight { background: #0E0F0D; }
+}
+:root[data-theme="dark"] { @include dark-fixes; }
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme="light"]) { @include dark-fixes; }
+}
+
+// theme toggle: a pixel moon in light mode, a pixel sun in dark mode, styled
+// like the social icons next to it
+.theme-toggle {
+  display: inline-flex;
+  align-items: center;
+  margin-left: 6px;
+  padding: 0 0 0 16px;
+  border: 0;
+  border-left: 1px solid var(--rule);
+  background: none;
+  color: var(--muted);
+  cursor: pointer;
+  transition: color 120ms;
+}
+.theme-toggle:hover, .theme-toggle:focus-visible { color: var(--accent); }
+.theme-toggle svg { width: 15px; height: 15px; fill: currentColor; }
+.theme-toggle .i-sun { display: none; }
+@mixin toggle-dark { .theme-toggle .i-moon { display: none; } .theme-toggle .i-sun { display: block; } }
+:root[data-theme="dark"] { @include toggle-dark; }
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme="light"]) { @include toggle-dark; }
+}
+
+// footer: nothing but breathing room at the end of the page
+.foot { margin-top: 0; padding: 0; height: 96px; }
+.foot::before, .foot::after { content: none; }
+
+// Code blocks: the site's syntax colours are Monokai (light text), so code
+// always sits on a dark panel, in both themes, like a terminal on the page.
+.post-body .highlight, .post-body pre.highlight { background: #1E201C; color: #F1EFE7; }
+.post-body .highlight pre { background: none; }

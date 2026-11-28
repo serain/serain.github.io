@@ -1,0 +1,91 @@
+---
+---
+// Riff "Ink": warm paper, Newsreader + Cormorant, sumi-e art.
+
+:root {
+  --bg: #F5F3EE;
+  --ink: #2C2D30;
+  --muted: #6E6F72;
+  --link: #2C2D30;
+  --accent: #2F6B4F;
+  --rule: rgba(44, 45, 48, 0.16);
+  --code-bg: rgba(44, 45, 48, 0.055);
+  --font-body: 'Newsreader', Georgia, serif;
+  --font-head: 'Cormorant Garamond', Georgia, serif;
+  --font-ui: 'Newsreader', Georgia, serif;
+  --font-mono: 'JetBrains Mono', ui-monospace, Menlo, monospace;
+  --fs: 19px;
+  --fs-ui: 15px;
+  --lh: 1.7;
+  --measure: 680px;
+  --date-col: 6.5rem;
+}
+
+@import "riff-base";
+@import "highlight";
+
+body {
+  font-variant-numeric: oldstyle-nums;
+  // paper grain
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='300' height='300'%3E%3Cfilter id='f'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.75' numOctaves='4' stitchTiles='stitch'/%3E%3CfeDiffuseLighting surfaceScale='2' lighting-color='%23fff'%3E%3CfeDistantLight azimuth='225' elevation='35'/%3E%3C/feDiffuseLighting%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23f)' opacity='.35'/%3E%3C/svg%3E");
+  background-size: 300px;
+  background-blend-mode: soft-light;
+}
+
+.art {
+  width: min(44vw, 560px);
+  top: -40px;
+  mix-blend-mode: multiply;
+}
+.is-post .art { width: min(32vw, 400px); opacity: 0.85; }
+
+.brand-avatar { display: none; }
+.brand-name { font-family: var(--font-head); font-size: 1.5rem; font-weight: 600; letter-spacing: 0.01em; }
+.nav { font-style: italic; }
+
+.intro { margin-top: 96px; }
+.intro-hello { font-size: 3rem; font-weight: 500; font-style: italic; letter-spacing: -0.01em; }
+.intro-bio { font-size: 1.08em; }
+
+.block-title {
+  font-size: 0.8rem;
+  font-family: var(--font-body);
+  font-weight: 600;
+  letter-spacing: 0.16em;
+  text-transform: uppercase;
+  color: var(--muted);
+  display: flex;
+  align-items: center;
+  gap: 14px;
+}
+.block-title::after { content: ""; flex: 1; border-top: 1px solid var(--rule); }
+.block-title small { text-transform: none; letter-spacing: 0; font-style: italic; font-size: 0.95rem; }
+
+.entry { padding: 14px 0; }
+.entry-date { font-variant-caps: all-small-caps; letter-spacing: 0.04em; font-size: 16px; }
+.entry-title { font-family: var(--font-head); font-size: 1.5rem; font-weight: 600; line-height: 1.2; }
+.entry-desc { font-style: italic; }
+.entry-read { font-style: italic; }
+
+.work { display: grid; grid-template-columns: 1fr; }
+.links a { text-decoration: none; border-bottom: 1px solid var(--rule); }
+.links a:hover { border-color: var(--accent); }
+
+.post-title { font-size: 3rem; font-weight: 600; letter-spacing: -0.01em; line-height: 1.08; max-width: 15em; }
+.post-meta { font-style: italic; }
+.post-dek { font-style: italic; font-size: 1.1em; }
+.post-body h2 { font-size: 1.9rem; }
+.post-body h3 { font-size: 1.45rem; }
+.post-body a { color: var(--ink); text-decoration-color: var(--accent); }
+.post-body a:hover { color: var(--accent); }
+.post-nav a { font-family: var(--font-head); font-size: 1.2rem; font-weight: 600; }
+
+.foot::after { content: "❦"; position: absolute; top: -0.8em; left: 50%; transform: translateX(-50%); background: var(--bg); padding: 0 10px; color: var(--accent); }
+
+@media (max-width: 640px) {
+  .art { width: 62vw; top: 70px; opacity: 0.5; }
+  .is-post .art { display: none; }
+  .intro { margin-top: 48px; }
+  .intro-hello { font-size: 2.3rem; }
+  .post-title { font-size: 2.2rem; }
+}

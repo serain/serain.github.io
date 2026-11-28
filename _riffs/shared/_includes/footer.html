@@ -1,0 +1,9 @@
+<footer class="foot">
+  <span>&copy; {{ site.time | date: "%Y" }} {{ site.name }}</span>
+  <span class="foot-links">
+    <a href="https://github.com/{{ site.github_username }}">GitHub</a>
+    <a href="https://twitter.com/{{ site.twitter_username }}">X</a>
+    <a href="https://www.linkedin.com/in/{{ site.linkedin_username }}/">LinkedIn</a>
+    <a href="{{ "/feed.xml" | prepend: site.baseurl }}">RSS</a>
+  </span>
+</footer>
