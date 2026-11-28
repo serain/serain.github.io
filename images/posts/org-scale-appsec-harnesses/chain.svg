@@ -1,0 +1,179 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 560" width="1200" height="560" font-family="Inter, system-ui, -apple-system, 'Segoe UI', sans-serif">
+  <defs>
+    <style>
+      .mono { font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace; }
+      .muted { fill: #8a909c; }
+      .faint { fill: #5b616d; }
+      .ink { fill: #e6e8ec; }
+      .card { fill: #15181e; stroke: #333844; stroke-width: 1.2; }
+      .chip { fill: #1b1f27; stroke: #333844; stroke-width: 1; }
+      .num circle { fill: #0d0f13; stroke: #7c9cff; stroke-width: 1.4; }
+      .num text { fill: #7c9cff; font-size: 11px; font-weight: 700; text-anchor: middle; }
+    </style>
+    <filter id="soft" x="-10%" y="-10%" width="120%" height="120%"><feGaussianBlur stdDeviation="0.7"/></filter>
+    <marker id="arr-fd" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0,0 L10,5 L0,10 z" fill="#7c9cff"/></marker>
+    <marker id="arr-ep" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0,0 L10,5 L0,10 z" fill="#4fd1a5"/></marker>
+    <marker id="arr-sink" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0,0 L10,5 L0,10 z" fill="#ffa94d"/></marker>
+  </defs>
+
+  <rect width="1200" height="560" rx="14" fill="#0d0f13"/>
+
+  <!-- ===== background: the rest of the map (faint, smaller, no detail) ===== -->
+  <g opacity="0.22" filter="url(#soft)">
+    <!-- other front doors, behind the Ingress -->
+    <rect x="176" y="150" width="96" height="34" rx="9" fill="#7c9cff" fill-opacity="0.15" stroke="#7c9cff"/>
+    <text x="224" y="171" text-anchor="middle" fill="#7c9cff" font-size="10.5">Gateway edge</text>
+    <rect x="176" y="326" width="96" height="34" rx="9" fill="#7c9cff" fill-opacity="0.15" stroke="#7c9cff"/>
+    <text x="224" y="347" text-anchor="middle" fill="#7c9cff" font-size="10.5">LB partner-api</text>
+    <path d="M94,238 C130,200 140,167 176,167" fill="none" stroke="#7c9cff" stroke-width="1.2"/>
+    <path d="M94,262 C130,300 140,343 176,343" fill="none" stroke="#7c9cff" stroke-width="1.2"/>
+    <!-- other services, top row -->
+    <rect x="318" y="26" width="92" height="40" rx="8" fill="#15181e" stroke="#4fd1a5"/>
+    <text x="364" y="50" text-anchor="middle" fill="#e6e8ec" font-size="10.5">catalog</text>
+    <rect x="452" y="18" width="92" height="40" rx="8" fill="#15181e" stroke="#4fd1a5"/>
+    <text x="498" y="42" text-anchor="middle" fill="#e6e8ec" font-size="10.5">cart</text>
+    <rect x="610" y="30" width="92" height="40" rx="8" fill="#15181e" stroke="#4fd1a5"/>
+    <text x="656" y="54" text-anchor="middle" fill="#e6e8ec" font-size="10.5">identity</text>
+    <rect x="770" y="18" width="92" height="40" rx="8" fill="#15181e" stroke="#4fd1a5"/>
+    <text x="816" y="42" text-anchor="middle" fill="#e6e8ec" font-size="10.5">ledger</text>
+    <rect x="910" y="30" width="92" height="40" rx="8" fill="#15181e" stroke="#4fd1a5"/>
+    <text x="956" y="54" text-anchor="middle" fill="#e6e8ec" font-size="10.5">payouts</text>
+    <rect x="1060" y="60" width="92" height="40" rx="8" fill="#15181e" stroke="#4fd1a5"/>
+    <text x="1106" y="84" text-anchor="middle" fill="#e6e8ec" font-size="10.5">fx-rates</text>
+    <!-- other services, bottom left -->
+    <rect x="40" y="396" width="92" height="40" rx="8" fill="#15181e" stroke="#4fd1a5"/>
+    <text x="86" y="420" text-anchor="middle" fill="#e6e8ec" font-size="10.5">search</text>
+    <rect x="176" y="430" width="92" height="40" rx="8" fill="#15181e" stroke="#4fd1a5"/>
+    <text x="222" y="454" text-anchor="middle" fill="#e6e8ec" font-size="10.5">reviews</text>
+    <rect x="600" y="430" width="92" height="40" rx="8" fill="#15181e" stroke="#4fd1a5"/>
+    <text x="646" y="454" text-anchor="middle" fill="#e6e8ec" font-size="10.5">notify</text>
+    <!-- the mesh: front doors to services, services to services -->
+    <g fill="none" stroke="#4fd1a5" stroke-width="1.1">
+      <path d="M272,167 C300,120 310,60 318,46"/>
+      <path d="M272,343 C300,380 150,380 132,410"/>
+      <path d="M272,343 C300,400 250,430 222,430"/>
+      <path d="M410,46 L452,38"/>
+      <path d="M544,38 C580,38 590,50 610,50"/>
+      <path d="M702,50 C735,50 745,38 770,38"/>
+      <path d="M862,38 C890,38 890,50 910,50"/>
+      <path d="M1002,50 C1030,50 1040,80 1060,80"/>
+      <path d="M500,58 C500,80 470,90 470,100"/>
+      <path d="M816,58 C816,80 840,90 840,100"/>
+      <path d="M600,330 C640,380 646,400 646,430"/>
+      <path d="M132,416 L176,450"/>
+    </g>
+  </g>
+
+  <!-- ===== Internet ===== -->
+  <circle cx="72" cy="250" r="26" fill="#1b1f27" stroke="#333844"/>
+  <circle cx="72" cy="250" r="14" fill="none" stroke="#8a909c" stroke-width="1.2"/>
+  <ellipse cx="72" cy="250" rx="6" ry="14" fill="none" stroke="#8a909c" stroke-width="1.2"/>
+  <line x1="58" y1="250" x2="86" y2="250" stroke="#8a909c" stroke-width="1.2"/>
+  <text x="72" y="294" text-anchor="middle" class="ink" font-size="13" font-weight="600">internet</text>
+  <text x="72" y="311" text-anchor="middle" class="mono muted" font-size="10.5">POST /api/orders</text>
+  <text x="72" y="325" text-anchor="middle" class="mono muted" font-size="10.5">{item, tenant_id, note}</text>
+
+  <!-- ===== Front door ===== -->
+  <line x1="100" y1="250" x2="160" y2="250" stroke="#7c9cff" stroke-width="1.8" marker-end="url(#arr-fd)"/>
+  <rect x="164" y="224" width="120" height="52" rx="10" fill="#7c9cff" fill-opacity="0.16" stroke="#7c9cff" stroke-width="1.4"/>
+  <text x="224" y="246" text-anchor="middle" class="ink" font-size="13" font-weight="600">Ingress shop</text>
+  <text x="224" y="264" text-anchor="middle" class="mono muted" font-size="10.5">/api/* → orders</text>
+  <g class="num"><circle cx="170" cy="222" r="9"/><text x="170" y="226">1</text></g>
+  <path d="M284,250 C300,250 300,212 326,212" fill="none" stroke="#7c9cff" stroke-width="1.8" marker-end="url(#arr-fd)"/>
+
+  <!-- ===== orders card ===== -->
+  <rect x="330" y="100" width="270" height="270" rx="12" class="card"/>
+  <text x="350" y="128" class="ink" font-size="15" font-weight="600">orders</text>
+  <text x="410" y="128" class="muted" font-size="11.5">shop · public</text>
+  <text x="350" y="152" class="mono" font-size="10.5"><tspan fill="#e6c07b">sha256:9f2c…</tspan><tspan fill="#8a909c"> → </tspan><tspan fill="#6cc4f0">acme/shop@a1b2c3d</tspan></text>
+  <g class="num"><circle cx="584" cy="148" r="9"/><text x="584" y="152">2</text></g>
+
+  <rect x="346" y="198" width="150" height="26" rx="13" fill="#4fd1a5" fill-opacity="0.14" stroke="#4fd1a5" stroke-width="1.2"/>
+  <text x="421" y="215" text-anchor="middle" class="mono" fill="#4fd1a5" font-size="11.5">POST /api/orders</text>
+  <g class="num"><circle cx="506" cy="211" r="9"/><text x="506" y="215">3</text></g>
+
+  <!-- params -->
+  <rect x="356" y="240" width="118" height="22" rx="6" class="chip" stroke="#ffa94d"/>
+  <text x="366" y="255" class="mono" fill="#ffa94d" font-size="11">body.tenant_id</text>
+  <rect x="356" y="270" width="118" height="22" rx="6" class="chip"/>
+  <text x="366" y="285" class="mono ink" font-size="11">body.item</text>
+  <rect x="356" y="300" width="118" height="22" rx="6" class="chip"/>
+  <text x="366" y="315" class="mono faint" font-size="11">body.note</text>
+
+  <!-- threads inside orders -->
+  <path d="M474,251 C530,251 550,262 600,262" fill="none" stroke="#ffa94d" stroke-width="2.6"/>
+  <path d="M474,281 C530,281 550,270 600,270" fill="none" stroke="#8a909c" stroke-width="1.6"/>
+  <path d="M474,311 L494,311" fill="none" stroke="#5b616d" stroke-width="1.4" stroke-dasharray="3 3"/>
+  <circle cx="498" cy="311" r="3" fill="#5b616d"/>
+  <text x="507" y="315" class="faint" font-size="10.5">not forwarded</text>
+  <g class="num"><circle cx="540" cy="234" r="9"/><text x="540" y="238">4</text></g>
+
+  <!-- ===== call orders → billing ===== -->
+  <line x1="600" y1="266" x2="760" y2="266" stroke="#4fd1a5" stroke-width="22" stroke-opacity="0.16"/>
+  <line x1="600" y1="255" x2="760" y2="255" stroke="#4fd1a5" stroke-width="1" stroke-opacity="0.6"/>
+  <line x1="600" y1="277" x2="760" y2="277" stroke="#4fd1a5" stroke-width="1" stroke-opacity="0.6"/>
+  <path d="M600,262 L760,262" fill="none" stroke="#ffa94d" stroke-width="2.6"/>
+  <path d="M600,270 L760,270" fill="none" stroke="#8a909c" stroke-width="1.6"/>
+  <text x="680" y="242" text-anchor="middle" class="mono" fill="#4fd1a5" font-size="10">POST billing/v1/invoices</text>
+  <rect x="614" y="282" width="132" height="18" rx="9" fill="#4fd1a5" fill-opacity="0.14" stroke="#4fd1a5" stroke-width="1"/>
+  <text x="680" y="295" text-anchor="middle" fill="#4fd1a5" font-size="10">NetworkPolicy ✓ (L3/4)</text>
+  <g class="num"><circle cx="680" cy="320" r="9"/><text x="680" y="324">5</text></g>
+
+  <!-- ===== blocked call orders → analytics ===== -->
+  <path d="M480,370 L480,440" fill="none" stroke="#ff7a85" stroke-width="1.6" stroke-dasharray="5 4"/>
+  <g transform="translate(480,405)"><circle r="9" fill="#0d0f13" stroke="#ff7a85" stroke-width="1.4"/><path d="M-4,-4 L4,4 M4,-4 L-4,4" stroke="#ff7a85" stroke-width="1.6"/></g>
+  <text x="496" y="402" fill="#ff7a85" font-size="10.5">denied by NetworkPolicy</text>
+  <text x="496" y="416" class="faint" font-size="10.5">pruned from the map</text>
+  <rect x="410" y="444" width="140" height="34" rx="10" fill="none" stroke="#ff7a85" stroke-opacity="0.55" stroke-dasharray="5 4"/>
+  <text x="480" y="465" text-anchor="middle" class="muted" font-size="12">analytics</text>
+
+  <!-- ===== billing card ===== -->
+  <rect x="760" y="100" width="260" height="270" rx="12" class="card"/>
+  <text x="780" y="128" class="ink" font-size="15" font-weight="600">billing</text>
+  <text x="834" y="128" class="muted" font-size="11.5">billing · internal only</text>
+  <text x="780" y="152" class="mono" font-size="10.5"><tspan fill="#e6c07b">sha256:41be…</tspan><tspan fill="#8a909c"> → </tspan><tspan fill="#6cc4f0">acme/billing@77d0e1f</tspan></text>
+
+  <rect x="776" y="198" width="150" height="26" rx="13" fill="#4fd1a5" fill-opacity="0.14" stroke="#4fd1a5" stroke-width="1.2"/>
+  <text x="851" y="215" text-anchor="middle" class="mono" fill="#4fd1a5" font-size="11.5">POST /v1/invoices</text>
+
+  <rect x="786" y="240" width="118" height="22" rx="6" class="chip" stroke="#ffa94d"/>
+  <text x="796" y="255" class="mono" fill="#ffa94d" font-size="11">body.tenant_id</text>
+  <rect x="786" y="270" width="118" height="22" rx="6" class="chip"/>
+  <text x="796" y="285" class="mono ink" font-size="11">body.item</text>
+  <rect x="786" y="300" width="118" height="22" rx="6" class="chip"/>
+  <text x="796" y="315" class="mono faint" font-size="11">body.amount</text>
+  <text x="910" y="315" class="faint" font-size="10">set by orders</text>
+
+  <!-- threads entering billing (arrive at the chips) -->
+  <path d="M760,262 C772,262 774,251 786,251" fill="none" stroke="#ffa94d" stroke-width="2.6"/>
+  <path d="M760,270 C772,270 774,281 786,281" fill="none" stroke="#8a909c" stroke-width="1.6"/>
+  <!-- threads inside billing to the sink -->
+  <path d="M904,251 C950,251 975,292 1020,292" fill="none" stroke="#ffa94d" stroke-width="2.6"/>
+  <path d="M904,281 C950,281 975,298 1020,298" fill="none" stroke="#8a909c" stroke-width="1.6"/>
+  <text x="884" y="346" class="mono muted" font-size="10">INSERT INTO invoices</text>
+  <text x="884" y="359" class="mono muted" font-size="10">VALUES (?, ?, ?)</text>
+
+  <!-- ===== sink ===== -->
+  <path d="M1020,295 L1076,295" fill="none" stroke="#ffa94d" stroke-width="2.6" marker-end="url(#arr-sink)"/>
+  <circle cx="1104" cy="295" r="24" fill="#ffa94d" fill-opacity="0.18" stroke="#ffa94d" stroke-width="1.6"/>
+  <text x="1104" y="300" text-anchor="middle" fill="#ffa94d" font-size="13" font-weight="700">SQL</text>
+  <rect x="1070" y="246" width="68" height="20" rx="10" fill="#ffa94d"/>
+  <text x="1104" y="260" text-anchor="middle" fill="#0d0f13" font-size="11" font-weight="700">LEAD</text>
+  <text x="1104" y="336" text-anchor="middle" class="muted" font-size="10.5">bound argument</text>
+
+  <!-- ===== lead caption ===== -->
+  <rect x="730" y="400" width="440" height="78" rx="10" fill="#15181e" stroke="#ffa94d" stroke-opacity="0.5"/>
+  <text x="746" y="422" fill="#ffa94d" font-size="12" font-weight="600">lead: internet → orders → billing → SQL</text>
+  <text x="746" y="442" class="ink" font-size="11.5">body.tenant_id from the internet ends up in an INSERT, two services in.</text>
+  <text x="746" y="460" class="muted" font-size="11.5">Bound, so no SQLi; but should the caller get to pick the tenant?</text>
+
+  <!-- ===== legend ===== -->
+  <g font-size="11" class="muted">
+    <rect x="30" y="512" width="12" height="12" rx="3" fill="#7c9cff" fill-opacity="0.2" stroke="#7c9cff"/><text x="48" y="522">front door</text>
+    <rect x="130" y="512" width="12" height="12" rx="6" fill="#4fd1a5" fill-opacity="0.2" stroke="#4fd1a5"/><text x="148" y="522">endpoint / allowed call</text>
+    <line x1="300" y1="518" x2="320" y2="518" stroke="#ff7a85" stroke-width="2" stroke-dasharray="4 3"/><text x="328" y="522">blocked by policy</text>
+    <text x="450" y="522" class="mono" fill="#e6c07b">sha256:…</text><text x="508" y="522">running image →</text><text x="610" y="522" class="mono" fill="#6cc4f0">repo@commit</text>
+    <line x1="710" y1="518" x2="732" y2="518" stroke="#ffa94d" stroke-width="2.6"/><text x="740" y="522">internet-controlled param → sink</text>
+    <line x1="938" y1="518" x2="960" y2="518" stroke="#8a909c" stroke-width="1.6"/><text x="968" y="522">other forwarded param</text>
+  </g>
+</svg>

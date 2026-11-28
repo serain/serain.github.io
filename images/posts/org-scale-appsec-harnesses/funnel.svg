@@ -1,0 +1,79 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 380" width="1200" height="380" font-family="Inter, system-ui, -apple-system, 'Segoe UI', sans-serif">
+  <defs>
+    <style>
+      .mono { font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace; }
+      .t { fill: #e6e8ec; font-size: 13px; font-weight: 600; text-anchor: middle; }
+      .s { fill: #8a909c; font-size: 10.5px; text-anchor: middle; }
+      .drop { fill: #ff7a85; font-size: 10.5px; text-anchor: middle; }
+      .dropsub { fill: #5b616d; font-size: 10px; text-anchor: middle; }
+    </style>
+    <marker id="arr-drop" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6" markerHeight="6" orient="auto"><path d="M0,0 L10,5 L0,10 z" fill="#ff7a85" fill-opacity="0.7"/></marker>
+  </defs>
+
+  <rect width="1200" height="380" rx="14" fill="#0d0f13"/>
+
+  <!-- ===== brackets: what's deterministic, what's the agent ===== -->
+  <!-- mapping: neutral bracket + graph icon -->
+  <path d="M60,62 L60,54 L778,54 L778,62" fill="none" stroke="#6cc4f0" stroke-opacity="0.55" stroke-width="1.3"/>
+  <g transform="translate(330,39)" stroke="#6cc4f0" stroke-width="1.3" fill="#0d0f13">
+    <path d="M0,0 L12,-6 M0,0 L12,6 M12,-6 L12,6" fill="none"/>
+    <circle cx="0" cy="0" r="3"/><circle cx="12" cy="-6" r="3"/><circle cx="12" cy="6" r="3"/>
+  </g>
+  <text x="352" y="44" fill="#6cc4f0" font-size="12">the map: mostly static rules</text>
+  <!-- agent: purple bracket + sparkle icon -->
+  <path d="M784,62 L784,54 L1140,54 L1140,62" fill="none" stroke="#c792ea" stroke-opacity="0.7" stroke-width="1.3"/>
+  <path transform="translate(912,39)" d="M0,-8 C1,-2 2,-1 8,0 C2,1 1,2 0,8 C-1,2 -2,1 -8,0 C-2,-1 -1,-2 0,-8 Z" fill="#c792ea"/>
+  <path transform="translate(923,31) scale(0.45)" d="M0,-8 C1,-2 2,-1 8,0 C2,1 1,2 0,8 C-1,2 -2,1 -8,0 C-2,-1 -1,-2 0,-8 Z" fill="#c792ea"/>
+  <text x="930" y="44" fill="#c792ea" font-size="12">the review agent</text>
+
+  <!-- ===== funnel segments (centre y = 190) ===== -->
+  <!-- 1 the whole map -->
+  <polygon points="60,80 235,95 235,285 60,300" fill="#8a909c" fill-opacity="0.12" stroke="#8a909c" stroke-opacity="0.6"/>
+  <text x="147" y="180" class="t">the whole map</text>
+  <text x="147" y="198" class="s">front doors, workloads,</text>
+  <text x="147" y="212" class="s">endpoints, calls</text>
+
+  <!-- 2 internet reachable -->
+  <polygon points="241,95 416,115 416,265 241,285" fill="#7c9cff" fill-opacity="0.14" stroke="#7c9cff" stroke-opacity="0.8"/>
+  <text x="328" y="180" class="t">internet reachable</text>
+  <text x="328" y="198" class="s">after routing and</text>
+  <text x="328" y="212" class="s">NetworkPolicy</text>
+
+  <!-- 3 user input reaches a sink -->
+  <polygon points="422,115 597,135 597,245 422,265" fill="#4fd1a5" fill-opacity="0.14" stroke="#4fd1a5" stroke-opacity="0.8"/>
+  <text x="509" y="180" class="t">user input → sink</text>
+  <text x="509" y="198" class="s">taint across</text>
+  <text x="509" y="212" class="s">service hops</text>
+
+  <!-- 4 leads -->
+  <polygon points="603,135 778,135 778,245 603,245" fill="#ffa94d" fill-opacity="0.14" stroke="#ffa94d" stroke-opacity="0.8"/>
+  <text x="690" y="180" class="t">leads</text>
+  <text x="690" y="198" class="s">chains per class</text>
+  <text x="690" y="212" class="s mono">SSRF, SQL, …</text>
+
+  <!-- 5 reviewed: same height as leads, nothing dropped -->
+  <polygon points="784,135 959,135 959,245 784,245" fill="#ffa94d" fill-opacity="0.22" stroke="#ffa94d"/>
+  <text x="871" y="180" class="t">reviewed</text>
+  <text x="871" y="198" class="s">every lead,</text>
+  <text x="871" y="212" class="s">read-only tools</text>
+
+  <!-- 6 findings -->
+  <polygon points="965,160 1140,160 1140,220 965,220" fill="#ff7a85" fill-opacity="0.2" stroke="#ff7a85"/>
+  <text x="1052" y="186" class="t">findings</text>
+  <text x="1052" y="204" class="s">with the chain as evidence</text>
+
+
+  <!-- ===== what gets dropped, and why ===== -->
+  <g fill="none" stroke="#ff7a85" stroke-opacity="0.7" stroke-width="1.3" stroke-dasharray="4 3">
+    <path d="M238,290 L238,322" marker-end="url(#arr-drop)"/>
+    <path d="M419,270 L419,322" marker-end="url(#arr-drop)"/>
+    <path d="M962,234 L962,322" marker-end="url(#arr-drop)"/>
+  </g>
+  <text x="238" y="340" class="drop">not reachable</text>
+  <text x="238" y="354" class="dropsub">or blocked by policy</text>
+  <text x="419" y="340" class="drop">no flow to a sink</text>
+  <text x="419" y="354" class="dropsub">not forwarded, beyond depth N</text>
+  <text x="962" y="340" class="drop">no issue</text>
+  <text x="962" y="354" class="dropsub">mitigated, with the reason recorded</text>
+
+</svg>
