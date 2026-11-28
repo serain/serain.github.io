@@ -4,7 +4,7 @@ title: "Org-scale appsec harnesses with better coverage guarantees"
 date: 2026-11-28T09:00:00+00:00
 author: alxk
 keywords: "security appsec ai agents codeql kubernetes taint analysis"
-description: "Mapping internet-exposed, user-controlled data from ingress through services down to code sinks, so appsec agents get well defined leads and we get coverage we can account for."
+description: "Some thoughts on optimising appsec harnesses for token spend while gaining some form of coverage guarantees. Map attacker-controlled data flows across services, run some taint analysis, and feed the resulting chains to vuln-hunting LLM workers."
 ---
 
 _TL;DR: Some thoughts on optimising appsec harnesses for token spend while gaining some form of coverage guarantees. Map attacker-controlled data flows across services, run some taint analysis, and feed the resulting chains to vuln-hunting LLM workers._

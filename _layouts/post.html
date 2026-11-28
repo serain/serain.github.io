@@ -2,6 +2,12 @@
 layout: default
 ---
 {% assign minutes = content | number_of_words | divided_by: 230 | plus: 1 %}
+{% comment %}
+  The abstract is the post's `description`: it is the summary on the home page
+  and the "TL;DR:" line above the body here. A post whose body already opens
+  with its own TL;DR keeps that one instead (its description mirrors it).
+{% endcomment %}
+{% assign opening = content | split: '</p>' | first | strip_html %}
 <article class="post">
   <header class="post-head">
     <a class="back" href="{{ '/' | relative_url }}">&larr; All writing</a>
@@ -11,8 +17,8 @@ layout: default
       <span class="sep">&middot;</span>
       <span>{{ minutes }} min read</span>
     </div>
-    {% if page.description %}<p class="post-dek">{{ page.description }}</p>{% endif %}
   </header>
+  {% if page.description %}{% unless opening contains 'TL;DR' %}<p class="post-tldr"><em>TL;DR: {{ page.description }}</em></p>{% endunless %}{% endif %}
   <div class="post-body">
 {{ content | replace: '<img ', '<img loading="lazy" decoding="async" ' }}
   </div>

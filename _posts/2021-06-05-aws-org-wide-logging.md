@@ -4,7 +4,7 @@ title: "AWS Org Logging: Centralization"
 date: 2021-06-05T11:00:00+00:00
 author: alxk
 keywords: "security terraform cicd"
-description: "Centralizing infrastructure logs in a large AWS organization."
+description: "How I centralized CloudTrail, S3 and CloudWatch logs from a large, multi-team AWS organization into a single logging account, so access and retention can be tightly controlled."
 ---
 
 # AWS Org Logging: Centralization

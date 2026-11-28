@@ -4,7 +4,7 @@ title: "kubelet: anonymous to cluster-admin"
 date: 2019-01-09T23:08:55+00:00
 author: alxk
 keywords: "kubelet kubernetes pentesting cluster-admin api hacking"
-description: "Abusing the kubelet default configuration to gain access to the kube-apiserver."
+description: "The kubelet's default configuration allows anonymous access to its API. From there you can run commands in pods, lift service account tokens, escalate to cluster-admin on the kube-apiserver, and often get code execution on the nodes."
 ---
 
 # kubelet: anonymous to cluster-admin

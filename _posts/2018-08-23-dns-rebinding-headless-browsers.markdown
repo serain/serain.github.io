@@ -4,7 +4,7 @@ title: "DNS Rebinding Headless Browsers"
 date: 2018-08-23T18:18:55+00:00
 author: alxk
 keywords: "dns rebinding headless browsers dref"
-description: "DNS rebinding headless browsers with dref"
+description: "Some analytics services visit the URLs in your HTTP Referer header with a headless browser. Point one at a DNS rebinding payload and you can read the AWS metadata endpoint from inside their network and walk away with the instance's credentials, no human interaction needed."
 ---
 
 # DNS Rebinding Headless Browsers

@@ -4,7 +4,7 @@ title: "Security advantages of pull-based CD pipelines"
 date: 2020-01-04T23:00:55+00:00
 author: alxk
 keywords: "security kubernetes docker ci cd"
-description: "Securing CI/CD pipelines with a pull-based approach"
+description: "We need to turn our pipelines around and start pulling. Push-based CI/CD tools are a security hazard, and continuous deployment should only happen within the trust boundary of your production environment."
 ---
 
 # Pull-based CD pipelines

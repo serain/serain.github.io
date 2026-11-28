@@ -4,7 +4,7 @@ title: "Terraform Plan RCE"
 date: 2021-05-11T11:00:00+00:00
 author: alxk
 keywords: "security terraform cicd"
-description: "Running a Terraform plan on unstrusted code can lead to RCE and credential exfiltration."
+description: "Running a Terraform plan on untrusted code can lead to RCE and credential exfiltration."
 ---
 
 # Terraform Plan "RCE"
