@@ -16,9 +16,9 @@ Nicholas Carlini from Anthropic ([Black-hat LLMs, [un]prompted 2026](https://www
 
 On the other end of the spectrum we have full blackbox pentesting harnesses like ARTEX; you give them an objective, maybe point them at some infra, and off they go.
 
-Somewhere in the middle there's whitebox harnesses like Mandiant's AVDH ([Offensive Harness Design, OAIC 2026](https://www.youtube.com/watch?v=1ZShMysJpbc)), which inspired this post. Much smarter about where tokens go: entry points become leads, leads get prioritised, findings get checked before anyone sees them. They have an agent read Terraform to guess the network topology and how exposed each service is. But they don't stitch services together.
+Somewhere in the middle there's whitebox harnesses like Mandiant's AVDH ([Offensive Harness Design, OAIC 2026](https://www.youtube.com/watch?v=1ZShMysJpbc)), which inspired this post. Much smarter about where tokens go: entry points become leads, leads get prioritised, findings get checked before anyone sees them. They have an agent read Terraform to work out the network topology and how exposed each service is. But they don't stitch data flow across services.
 
-While all of these have their place, they're either token hungry or blind to the rest of the org, and none of them come with much in the way of coverage guarantees.
+While all of these have their place, they're either token hungry or blind to how data moves across the org, and none of them come with much in the way of coverage guarantees.
 
 ## Can we do better?
 
