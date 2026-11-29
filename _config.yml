@@ -7,7 +7,7 @@ author: alxk
 # short third-person line for search results, social previews and the feed
 description: "alxk is a security and platform engineer. He writes about attacking and defending cloud, Kubernetes, CI/CD and AI systems."
 # the longer bio shown as the home page intro
-bio: "alxk is a security and platform engineer with a decade in the field. He started the AI cybersecurity evaluations programme at Google DeepMind, which grew to run most of its dangerous capability evaluations. He also threat modelled AI deployments and worked on adversarial testing of image and text watermarking for generative models. Before that, he owned platform and security programmes at two tech scale-ups."
+bio: "alxk is a security and platform engineer who began his career as an offensive security consultant. At Google DeepMind he started the AI cybersecurity evaluations programme, which grew to run most of its dangerous capability evaluations. He also threat modelled AI deployments and worked on adversarial testing of image and text watermarking for generative models. Before that, he owned platform and security programmes at two tech scale-ups."
 github_username: serain
 twitter_username: alxk7i
 linkedin_username: alexkaskasoli
