@@ -1,7 +1,7 @@
 // Easter egg: a locked block with a mushroom inside, top right of the home
 // page. It rattles when the cursor comes close; click it and the mushroom
 // breaks free and runs an endless side-scrolling level. Click / tap / Space
-// to jump (hold for higher), stomp bugs, collect bits, Esc to quit.
+// to jump (hold for higher), stomp bugs, collect bits, Q or Esc to quit.
 //
 // All art is authored below as character grids and rendered through a
 // palette (one per site theme): two inks with ordered dithering, so the
@@ -237,9 +237,9 @@
     A: '010101111101101', B: '110101110101110', C: '011100100100011', D: '110101101101110',
     E: '111100110100111', F: '111100110100100', G: '011100101101011', H: '101101111101101',
     I: '111010010010111', J: '001001001101010', K: '101101110101101', L: '100100100100111',
-    M: '101111111101101', N: '110101101101101', O: '010101101101010', P: '110101110100100',
+    M: '101111111101101', N: '110101101101101', O: '010101101101010', P: '110101110100100', Q: '010101101110011',
     R: '110101110101101', S: '011100010001110', T: '111010010010010', U: '101101101101111',
-    V: '101101101101010', W: '101101111111101', X: '101101010101101', Y: '101101010010010',
+    V: '101101101101010', W: '101101111111101', X: '101101010101101', Y: '101101010010010', Z: '111001010100111',
     '!': '010010010000010', '/': '001001010100100', '-': '000000111000000', ':': '000010000010000',
     '.': '000000000000010', '+': '000010111010000', ' ': '000000000000000'
   };
@@ -638,13 +638,13 @@
       text('SCORE ' + pad(score), 4, 4, pal.hud);
       var hs = 'HI ' + pad(Math.max(hi, score));
       // right-aligned, leaving the top-right corner to the HTML close button
-      text(hs, viewW - Math.ceil(52 / SCALE) - 6, 4, pal.hud, 'right');
+      text(hs, viewW - Math.ceil(60 / SCALE) - 6, 4, pal.hud, 'right');
       if (state === 'play' && hintT < 240 && (hintT >> 4) % 2 === 0) {
-        text('CLICK OR SPACE TO JUMP', 0, 16, pal.hud, 'center');
+        text('CLICK OR SPACE TO JUMP - Q TO QUIT', 0, 16, pal.hud, 'center');
       }
       if (state === 'dead' && deadT > 24) {
         text('GAME OVER', 0, 26, pal.hud, 'center');
-        if ((deadT >> 4) % 2 === 0) { text('CLICK TO RETRY - ESC TO QUIT', 0, 38, pal.hud, 'center'); }
+        if ((deadT >> 4) % 2 === 0) { text('CLICK TO RETRY - Q TO QUIT', 0, 38, pal.hud, 'center'); }
       }
     }
   }
@@ -685,7 +685,9 @@
       if (document.activeElement === host && (e.code === 'Enter' || e.code === 'Space')) { e.preventDefault(); start(); }
       return;
     }
-    if (e.code === 'Escape') { close(); return; }
+    if (e.metaKey || e.ctrlKey || e.altKey) return;
+    // preventDefault: Safari would also leave fullscreen on Esc
+    if (e.key === 'Escape' || e.key === 'q' || e.key === 'Q') { e.preventDefault(); close(); return; }
     if (state === 'play' && jumpKey) { e.preventDefault(); if (!e.repeat) press(); }
     else if (state === 'dead' && (jumpKey || e.code === 'Enter') && deadT > 24) { e.preventDefault(); beginPlay(true); }
     else if (jumpKey) e.preventDefault();
