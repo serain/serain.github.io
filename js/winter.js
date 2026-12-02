@@ -1,9 +1,9 @@
 // Winter snow, 1 December to 15 January: pixel flakes falling behind the
 // page, in the style of the easter egg. On the home page the index panel is
 // a roof: it opens with some snow on it, and every flake that lands on it
-// stays where it lands, so the bank slowly builds. A thin drift also gathers
-// along the bottom of the window. On posts the snow keeps to the margins,
-// clear of the text. Add ?snow to the URL to see it in any month.
+// stays where it lands, so the bank slowly builds. On posts the snow keeps
+// to the margins, clear of the text, and a thin drift gathers along the
+// bottom of the window. Add ?snow to the URL to see it in any month.
 (function () {
   'use strict';
   var now = new Date(), month = now.getMonth();
@@ -17,7 +17,7 @@
   var LAYERS = [
     { alpha: 0.35, vy: [12, 20], sway: 6, h: 1 },
     { alpha: 0.65, vy: [24, 36], sway: 12, h: 1 },
-    { alpha: 0.9, vy: [40, 58], sway: 18, h: 3, plus: true }
+    { alpha: 0.65, vy: [40, 58], sway: 18, h: 3, plus: true }
   ];
   var FLAKE_AREA = 7000; // one flake per this many CSS px² of window
   var SETTLE = 3; // a landing grain finds the lowest spot within this many columns
@@ -176,7 +176,7 @@
   /* flakes                                                              */
   /* ------------------------------------------------------------------ */
   function spawn(f, fromTop) {
-    f.z = Math.random() < 0.5 ? 0 : Math.random() < 0.65 ? 1 : 2;
+    f.z = Math.random() < 0.5 ? 0 : Math.random() < 0.75 ? 1 : 2; // 50/37/13%
     var l = LAYERS[f.z];
     f.x = rnd(0, W);
     f.y = fromTop ? rnd(-60, -4) : rnd(0, H);
@@ -233,10 +233,10 @@
         }
       }
       col = Math.floor(f.sx / P);
-      if (col >= 0 && col < floor.h.length && after >= H - floor.h[col] * P) {
+      if (floor && col >= 0 && col < floor.h.length && after >= H - floor.h[col] * P) {
         settle(floor, col, l.plus);
         spawn(f, true);
-      }
+      } else if (f.sy > H) spawn(f, true);
     }
     // landings raise the bank, which can catch flakes that were just above
     // it: keep landing those until none are left inside the snow
@@ -262,11 +262,11 @@
       else ctx.fillRect(f.sx, f.sy, P, P);
     }
     if (cap) cap.paint();
-    floor.blit(0, H);
+    if (floor) floor.blit(0, H);
     ctx.restore();
 
     if (cap) cap.melt(dt, 0.0036);
-    floor.melt(dt, 0.01);
+    if (floor) floor.melt(dt, 0.01);
   }
 
   /* ------------------------------------------------------------------ */
@@ -288,9 +288,11 @@
     var n = Math.round(W * H / FLAKE_AREA);
     while (flakes.length < n) flakes.push(spawn({}, false));
     flakes.length = n;
-    // only a change of width rebuilds the floor (mobile browsers resize the
-    // height whenever their address bar slides in or out)
-    if (!floor || floor.h.length !== Math.ceil(W / P)) floor = new Pile(Math.ceil(W / P), 16, 0.6);
+    // the floor drift is for posts; the home page has its bank on the index.
+    // Only a change of width rebuilds it (mobile browsers resize the height
+    // whenever their address bar slides in or out).
+    if (finder) floor = null;
+    else if (!floor || floor.h.length !== Math.ceil(W / P)) floor = new Pile(Math.ceil(W / P), 16, 0.6);
     else floor.resize();
     if (finder) {
       var cols = Math.floor(finder.offsetWidth / P);
