@@ -470,7 +470,10 @@
     } else prox = 0;
     if (shake.t > 0) shake.t--;
     else if (--shake.next <= 0) {
-      if (!reduce || prox > 0.5) { shake.t = 14 + Math.round(prox * 12); shake.amp = prox > 0.7 ? 2 : 1; }
+      // no rattling while a seasonal effect is running (js/winter.js): one
+      // ambient animation at a time; the hover glow and hint still invite a click
+      var calm = document.documentElement.hasAttribute('data-season');
+      if (!calm && (!reduce || prox > 0.5)) { shake.t = 14 + Math.round(prox * 12); shake.amp = prox > 0.7 ? 2 : 1; }
       shake.next = Math.round((170 - 140 * prox) * (0.7 + Math.random() * 0.6));
     }
     hint.style.opacity = prox > 0.62 ? 1 : 0;
