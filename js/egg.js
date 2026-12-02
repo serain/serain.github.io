@@ -12,6 +12,13 @@
   if (!host) return;
   var canvas = host.querySelector('canvas');
   var ctx = canvas.getContext('2d');
+  // The scene is drawn at art resolution into layers, then composited onto
+  // the canvas at device resolution, each layer shifted by its own sub-pixel
+  // remainder. The art stays on its pixel grid while scrolling and parallax
+  // glide in device pixels instead of jumping a whole art pixel (2.7 CSS px).
+  function layer() { var cv = document.createElement('canvas'); return { cv: cv, c: cv.getContext('2d') }; }
+  var FAR = layer(), MID = layer(), WORLD = layer(), HUD = layer();
+  var R = 1; // device pixels per art pixel
   var hint = host.querySelector('.egg-hint');
   var closeBtn = host.querySelector('.egg-close');
   var reduce = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
@@ -358,11 +365,14 @@
 
   function setView(w) {
     viewW = Math.max(32, Math.round(w));
-    canvas.width = viewW;
-    canvas.height = VH;
+    R = SCALE * Math.min(3, window.devicePixelRatio || 1);
+    canvas.width = Math.round(viewW * R);
+    canvas.height = Math.round(VH * R);
     canvas.style.width = viewW * SCALE + 'px';
     canvas.style.height = VH * SCALE + 'px';
     ctx.imageSmoothingEnabled = false;
+    // one spare column so a layer shifted left by a fraction still fills the view
+    [FAR, MID, WORLD, HUD].forEach(function (l) { l.cv.width = viewW + 1; l.cv.height = VH; });
   }
   function layout() {
     var vw = window.innerWidth;
@@ -416,6 +426,7 @@
       camX = Math.min(idle.cam + idle.w - viewW, m.x - viewW * 0.3);
     }
     startX = m.x;
+    snap();
   }
   function die() {
     if (state !== 'play') return;
@@ -550,42 +561,63 @@
   /* ------------------------------------------------------------------ */
   /* draw                                                                */
   /* ------------------------------------------------------------------ */
-  function text(s, x, y, color, align) {
+  function text(c, s, x, y, color, align) {
     s = String(s).toUpperCase();
     var w = s.length * 4 - 1;
     if (align === 'center') x = Math.round((viewW - w) / 2);
     else if (align === 'right') x = x - w;
-    ctx.fillStyle = color;
+    c.fillStyle = color;
     for (var i = 0; i < s.length; i++) {
       var g = FONT[s[i]] || FONT[' '];
-      for (var p = 0; p < 15; p++) if (g[p] === '1') ctx.fillRect(x + i * 4 + (p % 3), y + Math.floor(p / 3), 1, 1);
+      for (var p = 0; p < 15; p++) if (g[p] === '1') c.fillRect(x + i * 4 + (p % 3), y + Math.floor(p / 3), 1, 1);
     }
   }
   function pad(n) { return ('000000' + n).slice(-6); }
 
-  function draw() {
-    var cx = Math.round(camX);
-    ctx.clearRect(0, 0, viewW, VH);
+  // Physics steps at a fixed 60Hz; the screen may refresh faster or unevenly.
+  // Positions from the step before are kept, and each frame is drawn part of
+  // the way between the two (render interpolation), so motion stays even.
+  var prev = { cam: 0, mx: 0, my: 0 };
+  function snap() {
+    prev.cam = camX;
+    if (m) { prev.mx = m.x; prev.my = m.y; }
+    bugs.forEach(function (b) { b.px = b.x; });
+  }
+  function lerp(a, b, t) { return a + (b - a) * t; }
 
+  // composite an art-resolution layer, shifted by a fraction of an art pixel
+  function blit(l, dx) {
+    ctx.drawImage(l.cv, 0, 0, l.cv.width, VH, Math.round(dx * R), 0, l.cv.width * R, VH * R);
+  }
+
+  function draw(t) {
+    var cam = lerp(prev.cam, camX, t);
+    var cx = Math.floor(cam);
+    var w = WORLD.c, f = FAR.c, mid = MID.c, hud = HUD.c;
+    [FAR, MID, WORLD, HUD].forEach(function (l) { l.c.clearRect(0, 0, l.cv.width, VH); });
+
+    // backdrop: clouds at a quarter of the camera's speed, hills at half
+    var farX = cam * 0.25, fx = Math.floor(farX);
     clouds.forEach(function (c) {
-      var sx = Math.round(c.x - cx * 0.25);
-      if (sx > -40 && sx < viewW) ctx.drawImage(SPR.cloud, sx, c.y);
+      var sx = c.x - fx;
+      if (sx > -40 && sx <= viewW) f.drawImage(SPR.cloud, sx, c.y);
+    });
+    var midX = cam * 0.5, mx = Math.floor(midX);
+    hills.forEach(function (h) {
+      var sx = h.x - mx;
+      if (sx > -60 && sx <= viewW) mid.drawImage(SPR.hill, sx, GROUND_Y - SPR.hill.height);
     });
     // during a run, add backdrop ahead of the view and drop what's scrolled off
     if (state === 'play') {
-      if (clouds[clouds.length - 1].x - cx * 0.25 < viewW) clouds.push({ x: cx * 0.25 + viewW + rnd(20, 140), y: rnd(2, 16) });
-      if (hills[hills.length - 1].x - cx * 0.5 < viewW) hills.push({ x: cx * 0.5 + viewW + rnd(60, 260) });
-      if (clouds[0].x - cx * 0.25 < -80) clouds.shift();
-      if (hills[0].x - cx * 0.5 < -80) hills.shift();
+      if (clouds[clouds.length - 1].x - farX < viewW) clouds.push({ x: fx + viewW + rnd(20, 140), y: rnd(2, 16) });
+      if (hills[hills.length - 1].x - midX < viewW) hills.push({ x: mx + viewW + rnd(60, 260) });
+      if (clouds[0].x - farX < -80) clouds.shift();
+      if (hills[0].x - midX < -80) hills.shift();
     }
 
-    hills.forEach(function (h) {
-      var sx = Math.round(h.x - cx * 0.5);
-      if (sx > -60 && sx < viewW) ctx.drawImage(SPR.hill, sx, GROUND_Y - SPR.hill.height);
-    });
     bushes.forEach(function (b) {
       var sx = b.x - cx;
-      if (sx > -40 && sx < viewW && tile(Math.floor((b.x + 17) / T), 4)) ctx.drawImage(SPR.bush, sx, GROUND_Y - SPR.bush.height);
+      if (sx > -40 && sx <= viewW && tile(Math.floor((b.x + 17) / T), 4)) w.drawImage(SPR.bush, sx, GROUND_Y - SPR.bush.height);
     });
 
     // the mushroom is drawn behind the tiles while it is still inside the block
@@ -593,7 +625,7 @@
     if (inside) {
       var peek = state === 'idle' && shake.t > 0 && shake.t % 8 < 3 ? 3 : 0;
       var my = state === 'idle' ? BLOCK_ROW * T - peek : Math.round(m.y);
-      ctx.drawImage(SPR.mush, BLOCK_COL * T - cx, my);
+      w.drawImage(SPR.mush, BLOCK_COL * T - cx, my);
     }
 
     var c0 = Math.floor(cx / T) - 1, c1 = c0 + Math.ceil(viewW / T) + 2;
@@ -611,42 +643,48 @@
           if (shake.t > 0) { x += (shake.t % 4 < 2 ? 1 : -1) * shake.amp; if (shake.t % 8 < 3) y -= 1; }
           if (prox > 0.35 && (frame >> 3) % 2 === 0) spr = SPR.blockGlow;
         }
-        ctx.drawImage(spr, x, y);
+        w.drawImage(spr, x, y);
       }
     }
 
     coins.forEach(function (k) {
       var sx = k.x - cx;
-      if (sx > -8 && sx < viewW) ctx.drawImage((frame >> 4) % 4 === 3 ? SPR.coinEdge : SPR.coin, sx, k.y + (((frame >> 3) % 4) === 0 ? -1 : 0));
+      if (sx > -8 && sx <= viewW) w.drawImage((frame >> 4) % 4 === 3 ? SPR.coinEdge : SPR.coin, sx, k.y + (((frame >> 3) % 4) === 0 ? -1 : 0));
     });
     bugs.forEach(function (b) {
-      var sx = Math.round(b.x - cx);
+      var sx = Math.round(lerp(b.px == null ? b.x : b.px, b.x, t) - cx);
       if (sx < -16 || sx > viewW) return;
-      if (b.dead) ctx.drawImage(SPR.bugFlat, sx, b.y + 5);
-      else ctx.drawImage((frame >> 3) % 2 ? SPR.bug2 : SPR.bug, sx, Math.round(b.y));
+      if (b.dead) w.drawImage(SPR.bugFlat, sx, b.y + 5);
+      else w.drawImage((frame >> 3) % 2 ? SPR.bug2 : SPR.bug, sx, Math.round(b.y));
     });
-    if (!inside && m) {
-      // drawn relative to the unrounded camera: once the camera has locked
-      // on, m.x - camX is constant, so the mushroom holds a steady screen
-      // position and glides while the world scrolls beneath it
-      var sp = state === 'dead' ? SPR.mushDead : SPR.mush;
-      ctx.drawImage(sp, Math.round(m.x - camX), Math.round(m.y));
-    }
-    popups.forEach(function (p) { text(p.txt, Math.round(p.x - cx), Math.round(p.y), pal.hud); });
+    popups.forEach(function (p) { text(hud, p.txt, Math.round(p.x - cam), Math.round(p.y), pal.hud); });
 
     if (state === 'play' || state === 'dead') {
-      text('SCORE ' + pad(score), 4, 4, pal.hud);
+      text(hud, 'SCORE ' + pad(score), 4, 4, pal.hud);
       var hs = 'HI ' + pad(Math.max(hi, score));
       // right-aligned, leaving the top-right corner to the HTML close button
-      text(hs, viewW - Math.ceil(60 / SCALE) - 6, 4, pal.hud, 'right');
+      text(hud, hs, viewW - Math.ceil(60 / SCALE) - 6, 4, pal.hud, 'right');
       if (state === 'play' && hintT < 240 && (hintT >> 4) % 2 === 0) {
-        text('CLICK OR SPACE TO JUMP - Q TO QUIT', 0, 16, pal.hud, 'center');
+        text(hud, 'CLICK OR SPACE TO JUMP - Q TO QUIT', 0, 16, pal.hud, 'center');
       }
       if (state === 'dead' && deadT > 24) {
-        text('GAME OVER', 0, 26, pal.hud, 'center');
-        if ((deadT >> 4) % 2 === 0) { text('CLICK TO RETRY - Q TO QUIT', 0, 38, pal.hud, 'center'); }
+        text(hud, 'GAME OVER', 0, 26, pal.hud, 'center');
+        if ((deadT >> 4) % 2 === 0) { text(hud, 'CLICK TO RETRY - Q TO QUIT', 0, 38, pal.hud, 'center'); }
       }
     }
+
+    ctx.clearRect(0, 0, canvas.width, canvas.height);
+    blit(FAR, fx - farX);
+    blit(MID, mx - midX);
+    blit(WORLD, cx - cam);
+    if (!inside && m) {
+      // the runner is drawn straight at device resolution: once the camera
+      // has locked on it holds a steady screen position while the world
+      // glides beneath it, and its jumps rise and fall in device pixels
+      var sp = state === 'dead' ? SPR.mushDead : SPR.mush;
+      ctx.drawImage(sp, Math.round((lerp(prev.mx, m.x, t) - cam) * R), Math.round(lerp(prev.my, m.y, t) * R), sp.width * R, sp.height * R);
+    }
+    blit(HUD, 0);
   }
 
   /* ------------------------------------------------------------------ */
@@ -660,11 +698,12 @@
     acc += Math.min(100, now - (last || now));
     last = now;
     var stepped = false;
-    while (acc >= STEP) { update(); acc -= STEP; stepped = true; }
-    // the resting scene moves in small steps: 20fps is plenty and saves power
-    if (anim || (stepped && (state !== 'idle' || frame % 3 === 0))) draw();
+    while (acc >= STEP) { snap(); update(); acc -= STEP; stepped = true; }
+    if (state === 'idle') {
+      // the resting scene moves in small steps: 20fps is plenty and saves power
+      if (anim || (stepped && frame % 3 === 0)) draw(1);
+    } else draw(anim ? 1 : acc / STEP);
   }
-
   /* ------------------------------------------------------------------ */
   /* input                                                               */
   /* ------------------------------------------------------------------ */
@@ -706,7 +745,7 @@
   function applyTheme() {
     pal = document.documentElement.getAttribute('data-theme') === 'light' ? LIGHT : DARK;
     buildAll();
-    draw();
+    draw(1);
   }
   new MutationObserver(applyTheme).observe(document.documentElement, { attributes: true, attributeFilter: ['data-theme'] });
   applyTheme();
