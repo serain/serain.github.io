@@ -59,6 +59,8 @@
   transition: opacity 200ms;
 }
 .egg.on .egg-close { opacity: 1; pointer-events: auto; }
+// an invisible hit area around the small label: a comfortable thumb target
+.egg-close::before { content: ""; position: absolute; inset: -12px -10px; }
 .egg-close:hover, .egg-close:focus-visible { color: var(--accent); }
 
 @media (max-width: 680px) {

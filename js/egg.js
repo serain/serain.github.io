@@ -22,6 +22,11 @@
   var hint = host.querySelector('.egg-hint');
   var closeBtn = host.querySelector('.egg-close');
   var reduce = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+  // touch screens have no Space or Q: speak in taps there
+  var touch = window.matchMedia('(hover: none) and (pointer: coarse)').matches;
+  var HINT = touch ? { play: 'TAP TO JUMP', dead: 'TAP TO RETRY' }
+    : { play: 'CLICK OR SPACE TO JUMP - Q TO QUIT', dead: 'CLICK TO RETRY - Q TO QUIT' };
+  if (touch) closeBtn.textContent = 'quit ×';
 
   var T = 16, VH = 80, GROUND_Y = 64;
   var BLOCK_COL = 4, BLOCK_ROW = 2;
@@ -668,11 +673,11 @@
       // right-aligned, leaving the top-right corner to the HTML close button
       text(hud, hs, viewW - Math.ceil(60 / SCALE) - 6, 4, pal.hud, 'right');
       if (state === 'play' && hintT < 240 && (hintT >> 4) % 2 === 0) {
-        text(hud, 'CLICK OR SPACE TO JUMP - Q TO QUIT', 0, 16, pal.hud, 'center');
+        text(hud, HINT.play, 0, 16, pal.hud, 'center');
       }
       if (state === 'dead' && deadT > 24) {
         text(hud, 'GAME OVER', 0, 26, pal.hud, 'center');
-        if ((deadT >> 4) % 2 === 0) { text(hud, 'CLICK TO RETRY - Q TO QUIT', 0, 38, pal.hud, 'center'); }
+        if ((deadT >> 4) % 2 === 0) { text(hud, HINT.dead, 0, 38, pal.hud, 'center'); }
       }
     }
 
